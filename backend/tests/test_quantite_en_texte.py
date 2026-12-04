@@ -57,3 +57,14 @@ def test_une_colonne_de_codes_n_est_pas_bloquee():
     octets = _csv(["15044", "15044B", "85123A", "22", "71053"] * 10)
     r = asyncio.run(agent_contrat.run(octets, "codes.csv", usage="modele"))
     assert "quantite_en_texte" not in {v["code"] for v in r["rapport"]["violations"]}
+
+
+def test_milliers_a_la_francaise_issue_1():
+    """`1 200,5`, `1 200,5` (U+202F) et `1.200,5` sont des nombres habillés : sans la
+    décimale virgule, une seule de ces cellules faisait dire « pas une colonne de
+    nombres » et `montant` n'était plus nommé (banc, 04/12/2026)."""
+    n, _ = nombres_habilles(["12.5", "1 200,5", "1\u202f200,5", "1.200,5", "7"])
+    assert n == 3
+    octets = _csv(["12.5", "1.200,5", "8 197,6", "7", "88.1"] * 10)
+    r = asyncio.run(agent_contrat.run(octets, "m.csv", usage="modele"))
+    assert "quantite_en_texte" in {v["code"] for v in r["rapport"]["violations"]}

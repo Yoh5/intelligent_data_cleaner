@@ -540,7 +540,12 @@ def lire_dates(s: pd.Series, format_date: Optional[str] = None) -> pd.Series:
 #: groupés par une espace, une espace insécable ou une virgule. Le cœur doit
 #: être un nombre à point décimal ; `15044B` ou `A12` n'en sont jamais.
 _UNITE = r"(?:€|\$|£|%|MAD|DH|DHS|EUR|USD|GBP|kg|g|km|m)"
-_COEUR = r"[+-]?(?:\d{1,3}(?:[   ,]\d{3})+|\d+)(?:\.\d+)?"
+#: Deux conventions : décimale point (milliers : espace, insécable, virgule) et
+#: décimale virgule (milliers : espace, insécable, point) — `1.200,5`, `1 200,5`.
+#: Sans la seconde, une seule cellule à la française faisait dire « pas une
+#: colonne de nombres » (banc, issue #1, 04/12/2026).
+_COEUR = (r"[+-]?(?:(?:\d{1,3}(?:[ \u00a0\u202f,]\d{3})+|\d+)(?:\.\d+)?"
+          r"|(?:\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d+)(?:,\d+)?)")
 _HABILLE = re.compile(rf"^(?:{_UNITE}\s?)?{_COEUR}(?:\s?{_UNITE})?$", re.IGNORECASE)
 _NU = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
 

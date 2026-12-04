@@ -405,3 +405,14 @@ série simple, pour que les résultats du 16/11 restent reproductibles.
   lit pas `1.200,5` comme 1,2.
 - Si MIL1 se confirme, la correction est d'apprendre la décimale virgule à
   `nombres_habilles` — et c'est mesuré à nouveau ensuite.
+
+## Milliers à la française (issue #1) — résultats du 04/12/2026
+
+`bench/resultats-durs-v5.json`. **MIL1 juste** : avant correction, `montant` n'était
+plus nommé dans aucune des 3 graines (une seule cellule `1 200,5` suffisait) ; le
+verdict restait « non tenu » seulement grâce à `ville` et `age`. **MIL2 juste** :
+0 cellule cassée. Correction : `nombres_habilles` connaît la décimale virgule
+(milliers : espace, U+00A0, U+202F ou point). Après : `quantite_en_texte` sur
+`montant` dans les 3 graines, verdict juste 12/12, 0 cassée, 0 doublon restant,
+0 signal sur les 9 fichiers réels. Rien n'est converti : `1.200` reste ambigu
+(1,2 ou 1 200), c'est une convention à déclarer.
