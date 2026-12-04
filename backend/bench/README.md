@@ -188,3 +188,50 @@ cassée, « tenu 100/100 » juste. HD1 l'était donc pour une raison réparable.
 
 Restent ouverts : sentinelles `-999` (signalées hors plage, pas bloquantes),
 fautes de frappe, mojibake et son effet sur `casse_porteuse` (pistes 3 et 4).
+
+## Comparaison avec Great Expectations et Pandera — prévisions figées le 04/12/2026, AVANT mesure
+
+`bench/validateurs.py`, lancé dans un environnement à part (ces deux bibliothèques
+ne sont pas des dépendances du projet) : Great Expectations 1.25.0, Pandera 0.36.0,
+pandas 2.3.3. **Ce sont des validateurs : ils détectent, ils ne réparent rien.** La
+comparaison porte donc sur la détection, cellule par cellule : part des cellules
+abîmées que l'outil désigne (ligne + colonne), et nombre de cellules saines
+désignées à tort. Mêmes échantillons que le banc (graines 7, 8, 9, séries simple
+et dure, jeux synthétique et Titanic), fichier relu **en texte** comme le fait la
+passe sous contrat.
+
+Trois régimes :
+
+1. **Schéma expert**, écrit à la main depuis la table de vérité, sous la forme
+   idiomatique de chaque outil : type (Pandera : `coerce` ; GE : expression
+   régulière, faute de contrôle de type par valeur sur du texte), domaine exact des
+   catégories et booléens, `^\d{5}$` pour le code client, intervalle min-max de la
+   vérité, `AAAA-MM-JJ` pour les dates, non-nullité hors colonnes nullables,
+   identifiant unique. C'est le meilleur cas : quelqu'un connaît déjà les données.
+2. **Schéma inféré d'un lot propre précédent** (Pandera `infer_schema` sur une
+   autre table de vérité, graine + 50) : le flux « profiler le dernier bon lot,
+   valider le suivant ». GE 1.x n'a plus de profileur : régime non mesuré pour GE.
+3. La **passe sous contrat** d'IDC, pour mémoire : son contrat est inféré du
+   fichier abîmé lui-même, sans connaissance extérieure.
+
+Prévisions :
+
+- **V0 — les schémas experts passent sur la vérité** (0 cellule désignée). Sinon
+  le schéma est faux, corrigé avant toute mesure, et c'est écrit ici.
+- **V1 — schéma expert, série simple** : GE désigne ~100 % des cellules abîmées.
+  Pandera aussi, **sauf les espaces autour des nombres**, que la conversion tolère
+  (`float(" 12.5 ")` passe).
+- **V2 — schéma expert, série dure** : fautes, mojibake de catégorie, unités et
+  milliers désignés par les deux (domaine, type). **Sentinelles** : GE 0 % localisé
+  (l'intervalle sur une colonne texte lève une erreur sans désigner de cellule) ;
+  Pandera 100 % sur l'`age` synthétique, **0 %** sur l'`age` du Titanic, où une seule
+  unité (`MAD 14`) fait échouer la conversion et tombe le contrôle d'intervalle.
+  Mojibake dans `name` (texte libre) : 0 % pour les deux, rien ne le décrit.
+- **V3 — schéma inféré d'un lot propre** (Pandera) : il détecte le type et
+  l'intervalle, pas les domaines (fautes et mojibake manqués), et ses bornes min-max
+  d'un lot propre désignent à tort des valeurs vraies du lot suivant (faux positifs
+  > 0 sur `montant`, `fare`).
+- **Synthèse attendue** : avec quelqu'un qui écrit le schéma, GE et Pandera
+  détectent ce qu'IDC manque (fautes, mojibake, sentinelles) — la connaissance est
+  dans le schéma, pas dans l'outil ; sans elle, ils ne font pas mieux. Et aucun des
+  deux ne livre un fichier réparé.
