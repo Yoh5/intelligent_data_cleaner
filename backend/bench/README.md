@@ -118,3 +118,55 @@ Les deux hypothèses qui comptent, plus que le taux de réparation :
   zéro initial, identifiant, booléen, valeur extrême vraie, catégorie rare juste).
 
 L'ancienne boucle et le carnet pandas sont mesurés aussi, sans prévision écrite.
+
+## Série dure — résultats du 04/12/2026 (graines 7, 8, 9 ; `bench/resultats-durs.json`)
+
+| jeu | nettoyeur | défauts corrigés | saines cassées | doublons restants | verdict de l'outil | le banc dit prête ? |
+|---|---|---|---|---|---|---|
+| synthétique | contrat base | 1-2 / 110-111 | 0, 0, **5** | 0, 0, **15** / 30 | non tenu (55) | non — **juste, mais pour une autre raison** |
+| synthétique | contrat modèle | 1-2 / 110-111 | 0, 0, **5** | 0, 0, **15** / 30 | **tenu, 100/100** | non — **FAUX** |
+| synthétique | ancienne boucle | 20-26 / 111 | ~2 100 | 15 / 30 | qualité 85 | non |
+| synthétique | carnet pandas | 1-2 / 111 | ~1 070 | 30 / 30 | — | non |
+| Titanic | contrat base | 0 / 82 | 0 | 0 / 21 | non tenu (55) | non — juste, pour une autre raison |
+| Titanic | contrat modèle | 0 / 82 | 0 | 0 / 21 | **tenu, 100/100** | non — **FAUX** |
+| Titanic | ancienne boucle | 27-30 / 82 | ~64 | 0 / 21 | **qualité 100** | non — FAUX |
+| Titanic | carnet pandas | 0 / 82 | 18 | 11 / 21 | — | non |
+
+**Les prévisions par famille : 5 sur 6 justes.** milliers, unités, sentinelles,
+fautes et mojibake : manqués partout, comme prévu. Quasi-doublons : retirés dans
+5 cas sur 6, pas dans le 6e (voir plus bas) — prévision fausse une fois.
+
+**HD1 RÉFUTÉE.** L'usage *modèle* se dit « contrat tenu, 100/100 » dans les 6 cas
+alors que la sortie n'est pas prête. Et l'usage *base* ne dit « non tenu » qu'à
+cause de la clé absente : retirez cette exigence et il dirait « tenu » lui aussi.
+Le mécanisme : le contrat est **inféré du fichier abîmé**. Devant `MAD 29` et
+`7.65 €`, il recule `age`, `fare` et `montant` sur le type `string` — et l'écrit
+honnêtement dans ses arbitrages (« convertir mettrait ces valeurs à vide ») —
+puis vérifie la sortie contre ce contrat reculé, qu'elle tient. `-999` est un
+entier valide : la colonne `age` le garde, signalé seulement comme valeur hors
+de l'intervalle plausible. Le verdict est juste **par rapport au contrat**, faux
+**par rapport à l'usage**. C'est la limite du « contrat tiré du fichier » : il
+ne peut pas exiger ce que le fichier ne montre pas.
+
+**HD2 RÉFUTÉE une fois sur 6** (graine 9, 5 villes livrées en majuscules), et la
+cause est une **interaction de défauts** : une seule cellule en mojibake, `FÃ¨s`,
+dont un quasi-doublon donne `FÃ¨S`. `contract.casse_ordinaire("FÃ¨s")` est faux
+(`capitalize()` minusculise le `Ã`), donc `casse_porteuse` juge que la casse de
+**toute** la colonne `ville` porte un sens — comme pour un code Zeek — et coupe
+la réparation de casse pour toute la colonne. D'où les 5 villes en majuscules et
+les 15 quasi-doublons non retirés. Le principe « dans le doute on ne fusionne
+rien » a fonctionné comme écrit ; c'est le doute qui était mal fondé.
+
+**Ce qui tient :** aucune invention silencieuse, aucune ligne perdue, et la passe
+ne casse rien quand elle ne comprend pas (sauf l'interaction ci-dessus). Elle ne
+*répare* presque rien de cette série : elle la *laisse passer en texte*.
+
+**Pistes, non faites (à décider) :**
+1. un contrat **déclaré** plutôt qu'inféré pour les colonnes qu'on sait numériques
+   (`--contrat`), et le dire dans le verdict quand une colonne a reculé sur `string` ;
+2. faire d'un recul de type une **violation** pour les usages *base* et *modèle*
+   (une colonne de montants en texte n'est prête pour aucun des deux) ;
+3. détecter le mojibake (`Ã`, `Â` suivis d'un octet de continuation) et le
+   signaler — avant que `casse_porteuse` ne s'en serve ;
+4. lire milliers et unités : une décision de convention, comme `(1200)`, donc à
+   proposer, pas à appliquer d'office.
