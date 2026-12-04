@@ -27,7 +27,7 @@ router = APIRouter(prefix="/contract-clean", tags=["contract-clean"])
 
 _ALLOWED = {".csv", ".xlsx", ".xls"}
 #: Journaux Zeek : texte tabulé, éventuellement compressé.
-_JOURNAUX = {".log", ".gz"}
+_JOURNAUX = {".log", ".gz", ".json", ".jsonl", ".ndjson"}
 
 #: Débit mesuré de la passe complète : **1,8 Mo/s** (500 000 lignes, 21 Mo, en
 #: 11,4 s de médiane sur cinq passages, écart-type 0,8 s).
@@ -83,14 +83,14 @@ def _verifier(file: UploadFile) -> str:
 
 def _journal_zeek(name: str, content: bytes) -> bool:
     """Vrai pour un journal Zeek ; 400 pour un `.log` qui n'en est pas un."""
-    if zeek.est_zeek(content):
+    if zeek.est_zeek(content, name):
         return True
     ext = name.lower()[name.rfind("."):] if "." in name else ""
     if ext in _JOURNAUX:
         raise HTTPException(
             status_code=400,
             detail=f"« {name} » n'est ni un CSV, ni un Excel, ni un journal Zeek "
-                   f"(il ne commence pas par #separator).")
+                   f"(il ne commence pas par #separator et n'est pas du JSON Zeek ligne à ligne).")
     return False
 
 
@@ -122,7 +122,7 @@ async def propose(file: UploadFile = File(...),
     try:
         if _journal_zeek(name, content):
             # Le journal déclare son contrat : on le lit au lieu de l'inférer.
-            df, entete = zeek.lire(content, _MAX)
+            df, entete = zeek.lire(content, _MAX, nom=file.filename or "")
             ct, notes = zeek.contrat(df, entete, usage=usage)
             avant = contract.verify(df, ct)
             return {

@@ -32,9 +32,11 @@ from __future__ import annotations
 
 import gzip
 import io
+import ipaddress
+import json
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -61,6 +63,11 @@ class Entete:
     chemin: str = ""
     champs: List[str] = field(default_factory=list)       # noms d'origine
     types: Dict[str, str] = field(default_factory=dict)   # nom normalisé -> type Zeek
+    #: "tsv" (types déclarés par `#types`) ou "json" (types inférés).
+    format: str = "tsv"
+    #: JSON seulement : d'où vient le type de chaque colonne — "table" (champ
+    #: standard de Zeek) ou "valeurs" (type des valeurs JSON).
+    sources: Dict[str, str] = field(default_factory=dict)
 
 
 class TropVolumineux(ValueError):
@@ -97,17 +104,53 @@ def _decompresser(contenu: bytes, max_octets: Optional[int] = None) -> bytes:
     return b"".join(morceaux)
 
 
-def est_zeek(contenu: bytes) -> bool:
-    """Un journal Zeek s'ouvre sur `#separator`. On ne décompresse que le début."""
+def _debut(contenu: bytes, n: int) -> bytes:
+    if contenu[:2] == _GZIP:
+        with gzip.open(io.BytesIO(contenu), "rb") as g:
+            return g.read(n)
+    return contenu[:n]
+
+
+#: Ce qui distingue une ligne de journal Zeek d'un JSON quelconque : un
+#: horodatage `ts` ET un nom que seul Zeek emploie.
+_MARQUES_ZEEK = ("uid", "fuid", "id.orig_h", "_path", "id.resp_h")
+
+
+def est_zeek_json(contenu: bytes, nom: str = "") -> bool:
+    """Une ligne JSON par événement (`LogAscii::use_json=T`), avec `ts` et un
+    nom de champ propre à Zeek. On ne lit que la première ligne.
+
+    Sans `ts` (`loaded_scripts.log` n'a qu'un champ, `name`), seul le nom du
+    fichier peut trancher : accepté si c'est un type de journal connu et que
+    toutes les clés sont des champs de ce journal."""
     try:
-        if contenu[:2] == _GZIP:
-            with gzip.open(io.BytesIO(contenu), "rb") as g:
-                debut = g.read(16)
-        else:
-            debut = contenu[:16]
+        debut = _debut(contenu, 65536).decode("utf-8", errors="replace").lstrip("\ufeff")
+        premiere = next((l for l in debut.split("\n") if l.strip()), "")
+        d = json.loads(premiere)
     except Exception:
         return False
-    return debut.startswith(b"#separator")
+    if not isinstance(d, dict) or not d:
+        return False
+    from app.services import zeek_champs
+    if "ts" not in d:
+        attendus = zeek_champs.CHAMPS.get(_chemin_depuis_nom(nom))
+        return bool(attendus) and set(d) <= set(attendus)
+    if any(k in d for k in _MARQUES_ZEEK):
+        return True
+    # `capture_loss`, `stats`… n'ont ni `uid` ni adresse : on reconnaît alors
+    # les noms eux-mêmes — la majorité doivent être des champs Zeek connus.
+    return sum(k in zeek_champs.NOMS for k in d) >= max(2, len(d) / 2)
+
+
+def est_zeek(contenu: bytes, nom: str = "") -> bool:
+    """Un journal Zeek : TSV ouvert sur `#separator`, ou JSON ligne à ligne.
+    On ne décompresse que le début."""
+    try:
+        if _debut(contenu, 16).startswith(b"#separator"):
+            return True
+    except Exception:
+        return False
+    return est_zeek_json(contenu, nom)
 
 
 def _separateur(valeur: str) -> str:
@@ -118,16 +161,23 @@ def _separateur(valeur: str) -> str:
     return valeur or "\t"
 
 
-def lire(contenu: bytes, max_octets: Optional[int] = None) -> Tuple[pd.DataFrame, Entete]:
+def lire(contenu: bytes, max_octets: Optional[int] = None, nom: str = "",
+         table: Optional[Dict[str, str]] = None,
+         listes: Optional[Dict[str, List[str]]] = None) -> Tuple[pd.DataFrame, Entete]:
     """Le journal en DataFrame de **texte**, et son en-tête.
 
     Les noms de colonnes passent par la normalisation du chargeur
     (`id.orig_h` -> `id_orig_h`), pour que le contrat, le rapport et la base
     qui recevra les données parlent des mêmes noms.
+
+    Un journal JSON passe par `lire_json` et sort sous la même forme ; `nom`
+    (le nom du fichier) y sert d'indice de type de journal (`conn.json`).
     """
     from app.services.profiler import DataProfiler
 
     texte = _decompresser(contenu, max_octets).decode("utf-8", errors="replace")
+    if texte.lstrip("\ufeff \t\r\n").startswith("{"):
+        return lire_json(texte, nom, table, listes)
     e = Entete()
     types_bruts: List[str] = []
     donnees: List[str] = []
@@ -179,6 +229,185 @@ def lire(contenu: bytes, max_octets: Optional[int] = None) -> Tuple[pd.DataFrame
 
 
 # --------------------------------------------------------------------------- #
+# Le même journal écrit en JSON (issue #3)
+# --------------------------------------------------------------------------- #
+class _Entier(str):
+    """Un entier JSON gardé dans son écriture d'origine."""
+
+
+class _Flottant(str):
+    """Un flottant JSON gardé dans son écriture d'origine : `1521911721.255387`
+    ne doit pas perdre une décimale en passant par un double."""
+
+
+_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?$")
+#: Forme d'un horodatage ISO 8601 tel que Zeek l'écrit avec
+#: `LogAscii::json_timestamps=JSON::TS_ISO8601`. Gardé en texte : le convertir
+#: effacerait le fuseau (`Z`), que le reste de la chaîne n'a nulle part ailleurs.
+FORME_ISO = _ISO.pattern
+
+
+def _texte(v: Any) -> Optional[str]:
+    """Une valeur JSON écrite comme le TSV de Zeek l'écrirait."""
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return "T" if v else "F"
+    if isinstance(v, list):
+        return ",".join(_texte(x) or "" for x in v) if v else "(empty)"
+    if isinstance(v, dict):
+        return json.dumps(v, ensure_ascii=False)
+    return str(v)
+
+
+def _est_ip(v: str) -> bool:
+    try:
+        ipaddress.ip_address(v)
+        return True
+    except ValueError:
+        return False
+
+
+def type_depuis_valeurs(champ: str, valeurs: List[Any]) -> str:
+    """Le type Zeek que les valeurs JSON d'un champ permettent d'affirmer.
+
+    Moins que `#types` : `enum` et `string` s'écrivent pareil, et `count` ne se
+    distingue de `int` que si un négatif apparaît. Le nom aide pour les ports
+    (`id.orig_p`) et les horodatages (`ts`).
+    """
+    vus = [v for v in valeurs if v is not None]
+    if not vus:
+        return "string"
+    if all(isinstance(v, bool) for v in vus):
+        return "bool"
+    if all(isinstance(v, _Entier) for v in vus):
+        if champ.endswith("_p") or champ.endswith("port"):
+            return "port"
+        return "int" if any(v.startswith("-") for v in vus) else "count"
+    if all(isinstance(v, (_Entier, _Flottant)) for v in vus):
+        return "time" if champ == "ts" or champ.endswith("_ts") else "double"
+    if all(isinstance(v, list) for v in vus):
+        return "vector[string]"
+    if all(isinstance(v, str) and not isinstance(v, (_Entier, _Flottant)) for v in vus):
+        if all(_est_ip(v) for v in vus):
+            return "addr"
+        if all(_ISO.match(v) for v in vus):
+            return "time_iso"
+    return "string"
+
+
+_NUMERIQUES_ZEEK = frozenset({"count", "int", "port", "time", "interval", "double"})
+
+
+def _compatible(type_zeek: str, valeurs: List[Any]) -> bool:
+    """Les valeurs JSON peuvent-elles porter le type de la table ?"""
+    vus = [v for v in valeurs if v is not None]
+    if type_zeek in _NUMERIQUES_ZEEK:
+        return all(isinstance(v, (_Entier, _Flottant)) for v in vus)
+    if type_zeek == "bool":
+        return all(isinstance(v, bool) for v in vus)
+    return True
+
+
+def lire_json(texte: str, nom: str = "", table: Optional[Dict[str, str]] = None,
+              listes: Optional[Dict[str, List[str]]] = None) -> Tuple[pd.DataFrame, Entete]:
+    """Un journal Zeek JSON, sous la même forme que `lire` (texte, mêmes noms).
+
+    Ce que le format change, et comment on le rend :
+
+    - **pas de `#types`** : le type vient de la table des champs standard
+      (`zeek_champs`), sinon des valeurs JSON — et `Entete.sources` dit lequel,
+      pour que le rapport le dise ;
+    - **un champ non renseigné est absent** (ou `null`) : il devient un vide,
+      comme le `-` du TSV ;
+    - les nombres gardent leur écriture d'origine, les booléens deviennent `T` /
+      `F`, une liste vide `(empty)` et une liste des valeurs jointes par `,` —
+      l'écriture du TSV, pour que le reste de la chaîne ne change pas.
+    """
+    from app.services import zeek_champs
+    from app.services.profiler import DataProfiler
+
+    table = zeek_champs.TABLE if table is None else table
+    listes = zeek_champs.CHAMPS if listes is None else listes
+    objets: List[Dict[str, Any]] = []
+    for i, ligne in enumerate(texte.lstrip("\ufeff").split("\n")):
+        if not ligne.strip():
+            continue
+        try:
+            d = json.loads(ligne, parse_int=_Entier, parse_float=_Flottant)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"journal Zeek JSON : ligne {i + 1} illisible ({e.msg})")
+        if not isinstance(d, dict):
+            raise ValueError(f"journal Zeek JSON : ligne {i + 1} n'est pas un objet")
+        objets.append(d)
+    if not objets:
+        raise ValueError("Fichier vide : le journal Zeek ne contient aucune ligne de données")
+
+    chemin = str(objets[0].get("_path") or _chemin_depuis_nom(nom))
+    # Un champ non renseigné dans TOUTES les lignes n'apparaît jamais en JSON :
+    # sa colonne disparaissait (`fuid` d'analyzer.log, 5 000 lignes). Pour un
+    # type de journal connu, on part de sa liste de champs, dans son ordre.
+    champs: List[str] = list(listes.get(chemin, []))
+    vus = set(champs)
+    for d in objets:
+        for k in d:
+            if k not in vus:
+                vus.add(k)
+                champs.append(k)
+    e = Entete(non_renseigne="", chemin=chemin, champs=champs, format="json")
+    noms = [str(c) for c in DataProfiler._sanitize_columns(pd.Index(champs))]
+    colonnes = {}
+    for champ, nom_col in zip(champs, noms):
+        valeurs = [d.get(champ) for d in objets]
+        connu = table.get(f"{chemin}:{champ}") or table.get(champ)
+        if connu and not _compatible(connu, valeurs):
+            # La table dit `time` (un nombre d'époque), les valeurs sont des
+            # dates ISO (`json_timestamps=TS_ISO8601`) : convertir viderait toute
+            # la colonne. Les valeurs l'emportent, et la note le dira.
+            connu = None
+        if connu:
+            e.types[nom_col], e.sources[nom_col] = connu, "table"
+        else:
+            e.types[nom_col] = type_depuis_valeurs(champ, valeurs)
+            e.sources[nom_col] = "valeurs"
+        colonnes[nom_col] = [_texte(v) for v in valeurs]
+    df = pd.DataFrame(colonnes, columns=noms, dtype=object)
+    df = df.where(df.notna(), None)
+    return df, e
+
+
+def _chemin_depuis_nom(nom: str) -> str:
+    """`conn.json`, `conn.04:00:00-05:00:00.log.gz` -> `conn`."""
+    base = nom.replace("\\", "/").rsplit("/", 1)[-1]
+    return base.split(".", 1)[0] if base else ""
+
+
+def construire_listes(journaux: List[Tuple[str, List[str], List[str]]]) -> Dict[str, List[str]]:
+    """Les champs de chaque type de journal, dans l'ordre de `#fields`."""
+    return {chemin: list(champs) for chemin, champs, _ in journaux}
+
+
+def construire_table(journaux: List[Tuple[str, List[str], List[str]]]) -> Dict[str, str]:
+    """La table nom -> type à partir de journaux TSV (chemin, champs, types).
+
+    Un nom qui garde le même type dans tous les journaux entre tel quel ; un
+    nom ambigu (`host` : `addr` dans un journal, `string` dans un autre) entre
+    sous la forme `chemin:nom`."""
+    par_nom: Dict[str, Dict[str, str]] = {}
+    for chemin, champs, types in journaux:
+        for c, t in zip(champs, types):
+            par_nom.setdefault(c, {})[chemin] = t
+    table: Dict[str, str] = {}
+    for c, par_chemin in sorted(par_nom.items()):
+        if len(set(par_chemin.values())) == 1:
+            table[c] = next(iter(par_chemin.values()))
+        else:
+            for chemin, t in sorted(par_chemin.items()):
+                table[f"{chemin}:{c}"] = t
+    return table
+
+
+# --------------------------------------------------------------------------- #
 # La déclaration du fichier, traduite en contrat
 # --------------------------------------------------------------------------- #
 def _colonne(nom: str, type_zeek: str) -> ContratColonne:
@@ -204,6 +433,8 @@ def _colonne(nom: str, type_zeek: str) -> ContratColonne:
         return ContratColonne(nom, "number")
     if t == "bool":
         return ContratColonne(nom, "boolean")
+    if t == "time_iso":
+        return ContratColonne(nom, "string", forme=FORME_ISO, casse_significative=True)
     if t == "addr":
         return ContratColonne(nom, "string", forme="ip", casse_significative=True)
     if t == "enum":
@@ -217,13 +448,28 @@ def contrat(df: pd.DataFrame, entete: Entete,
             usage: str = contract_infer.USAGE_DEFAUT) -> Tuple[Contrat, List[str]]:
     """Le contrat que le journal déclare, complété par ce qu'il faut mesurer."""
     reglage = contract_infer.USAGES.get(usage, contract_infer.USAGES[contract_infer.USAGE_DEFAUT])
-    notes = [
-        f"journal Zeek « {entete.chemin or '?'} » : les types viennent de la ligne "
-        f"#types du fichier, ils ne sont pas inférés. Le non-renseigné est "
-        f"« {entete.non_renseigne} », comme le fichier le déclare, et c'est le seul : "
-        f"un texte comme « / », « none » ou « NULL » reste une valeur, et les "
-        f"espaces en bordure sont gardés.",
-    ]
+    if entete.format == "json":
+        par_valeurs = sorted(n for n, src in entete.sources.items() if src == "valeurs")
+        notes = [
+            f"journal Zeek JSON « {entete.chemin or '?'} » : le JSON n'a pas de ligne "
+            f"#types, donc les types sont INFÉRÉS, pas déclarés — "
+            f"{len(entete.sources) - len(par_valeurs)} depuis la table des champs "
+            f"standard de Zeek, {len(par_valeurs)} depuis les seules valeurs JSON"
+            + (f" ({', '.join(f'{n} : {entete.types[n]}' for n in par_valeurs[:8])}"
+               f"{', …' if len(par_valeurs) > 8 else ''})" if par_valeurs else "")
+            + ". Les valeurs JSON ne distinguent pas `enum` de `string`, ni `count` de "
+              "`int` sans négatif : à vérifier pour ces champs-là. Un champ absent ou "
+              "null est non renseigné ; un texte comme « / » ou « none » reste une "
+              "valeur, et les espaces en bordure sont gardés.",
+        ]
+    else:
+        notes = [
+            f"journal Zeek « {entete.chemin or '?'} » : les types viennent de la ligne "
+            f"#types du fichier, ils ne sont pas inférés. Le non-renseigné est "
+            f"« {entete.non_renseigne} », comme le fichier le déclare, et c'est le seul : "
+            f"un texte comme « / », « none » ou « NULL » reste une valeur, et les "
+            f"espaces en bordure sont gardés.",
+        ]
     colonnes: List[ContratColonne] = []
     n = len(df)
     for nom in df.columns:

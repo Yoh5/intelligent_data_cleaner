@@ -151,11 +151,11 @@ async def run(content: bytes, filename: str, usage: str = "modele",
     """Une passe complète. `contrat` permet de passer un contrat édité par
     l'utilisateur ; sans lui, il est inféré de l'usage déclaré. `cle` déclare
     la clé à la place de celle qui a été inférée (ou de son absence)."""
-    journal_zeek = zeek.est_zeek(content)
+    journal_zeek = zeek.est_zeek(content, filename)
     if journal_zeek:
         # Le journal déclare ses colonnes et leurs types : on lit sa
         # déclaration au lieu d'inférer, et on ne passe pas par le profileur.
-        origine, entete = zeek.lire(content, max_octets)
+        origine, entete = zeek.lire(content, max_octets, nom=filename)
         if contrat is not None:
             ct, notes = contract.Contrat.from_dict(contrat), []
         else:

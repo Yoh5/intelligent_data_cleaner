@@ -1,0 +1,5 @@
+{"ts":1521911721.255387,"uid":"CMwJl820","id.orig_h":"10.164.94.120","id.orig_p":39681,"id.resp_h":"10.47.3.155","id.resp_p":3389,"proto":"tcp","service":"ssl","duration":0.004266,"orig_bytes":97,"local_orig":true,"history":"ShADTdtr"}
+{"ts":1521911721.411148,"uid":"CCVM7z3N","id.orig_h":"10.47.25.80","id.orig_p":50817,"id.resp_h":"10.128.0.218","id.resp_p":23189,"proto":"tcp","duration":0.000486,"orig_bytes":0,"local_orig":true,"history":"Sr"}
+{"ts":1521911721.926018,"uid":"CBz9zO1p","id.orig_h":"10.47.25.80","id.orig_p":50817,"id.resp_h":"10.128.0.218","id.resp_p":23189,"proto":"tcp","local_orig":false,"history":"SR"}
+{"ts":1521911722.690601,"uid":"CXWT872Q","id.orig_h":"fe80::215:17ff:fe84:c13f","id.orig_p":143,"id.resp_h":"ff02::2","id.resp_p":0,"proto":"icmp","duration":0.5,"orig_bytes":12,"local_orig":false,"history":"ShADTdtR"}
+{"ts":1521911723.000001,"uid":"Ca1b2c3d","id.orig_h":"10.0.0.1","id.orig_p":65534,"id.resp_h":"10.0.0.2","id.resp_p":53,"proto":"udp","service":"dns","duration":0.01,"orig_bytes":40,"local_orig":true,"history":"Dd"}

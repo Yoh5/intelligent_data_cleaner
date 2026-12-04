@@ -1,0 +1,14 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2024-04-12-19-29-13
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	local_orig	history
+#types	time	string	addr	port	addr	port	enum	string	interval	count	bool	string
+1521911721.255387	CMwJl820	10.164.94.120	39681	10.47.3.155	3389	tcp	ssl	0.004266	97	T	ShADTdtr
+1521911721.411148	CCVM7z3N	10.47.25.80	50817	10.128.0.218	23189	tcp	-	0.000486	0	T	Sr
+1521911721.926018	CBz9zO1p	10.47.25.80	50817	10.128.0.218	23189	tcp	-	-	-	F	SR
+1521911722.690601	CXWT872Q	fe80::215:17ff:fe84:c13f	143	ff02::2	0	icmp	-	0.5	12	F	ShADTdtR
+1521911723.000001	Ca1b2c3d	10.0.0.1	65534	10.0.0.2	53	udp	dns	0.01	40	T	Dd
+#close	2024-04-12-19-34-07

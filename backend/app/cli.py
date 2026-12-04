@@ -37,7 +37,7 @@ from app.services import agent_contrat, contract, contract_infer, jointure, zeek
 TENU, NON_TENU, INDECIDABLE = 0, 1, 2
 EXTENSIONS = {".csv", ".xlsx", ".xls"}
 #: Les journaux Zeek : texte tabulé, éventuellement compressé.
-JOURNAUX = {".log", ".gz"}
+JOURNAUX = {".log", ".gz", ".json", ".jsonl", ".ndjson"}
 
 
 class Indecidable(Exception):
@@ -65,12 +65,12 @@ def controler(fichier: str, usage: str, contrat: Optional[str],
     if not p.is_file():
         raise Indecidable(f"fichier introuvable : {p}")
     if p.suffix.lower() in JOURNAUX:
-        if not zeek.est_zeek(p.read_bytes()):
+        if not zeek.est_zeek(p.read_bytes(), p.name):
             raise Indecidable(f"{p.name} : ni CSV ni Excel, et pas un journal Zeek "
-                              f"(il ne commence pas par #separator)")
+                              f"(ni #separator, ni JSON Zeek ligne à ligne)")
     elif p.suffix.lower() not in EXTENSIONS:
         raise Indecidable(f"format non pris en charge : {p.suffix or '(aucun)'} "
-                          f"(attendu : {', '.join(sorted(EXTENSIONS))}, ou un journal Zeek .log / .log.gz)")
+                          f"(attendu : {', '.join(sorted(EXTENSIONS))}, ou un journal Zeek .log / .log.gz / .json)")
     declare = _charger_contrat(contrat)
     if declare is None and usage not in contract_infer.USAGES:
         raise Indecidable(f"usage inconnu : {usage!r} "

@@ -1,0 +1,1535 @@
+[
+ {
+  "journal": "analyzer",
+  "rang": 0,
+  "impair": false,
+  "champs": 12,
+  "valeurs": {
+   "accord": 10,
+   "ecarts": [
+    [
+     "fuid",
+     "string",
+     null
+    ],
+    [
+     "failure_data",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 12,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 12,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "capture_loss",
+  "rang": 1,
+  "impair": true,
+  "champs": 6,
+  "valeurs": {
+   "accord": 6,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 6,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 6,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 3,
+  "lignes_json": 3,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "dce_rpc",
+  "rang": 2,
+  "impair": false,
+  "champs": 10,
+  "valeurs": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 78,
+  "lignes_json": 78,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "dns",
+  "rang": 3,
+  "impair": true,
+  "champs": 24,
+  "valeurs": {
+   "accord": 23,
+   "ecarts": [
+    [
+     "proto",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 24,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 24,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "dpd",
+  "rang": 4,
+  "impair": false,
+  "champs": 9,
+  "valeurs": {
+   "accord": 8,
+   "ecarts": [
+    [
+     "proto",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 9,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 9,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 77,
+  "lignes_json": 77,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "files",
+  "rang": 5,
+  "impair": true,
+  "champs": 27,
+  "valeurs": {
+   "accord": 21,
+   "ecarts": [
+    [
+     "filename",
+     "string",
+     null
+    ],
+    [
+     "parent_fuid",
+     "string",
+     null
+    ],
+    [
+     "sha256",
+     "string",
+     null
+    ],
+    [
+     "extracted",
+     "string",
+     null
+    ],
+    [
+     "extracted_cutoff",
+     "bool",
+     null
+    ],
+    [
+     "extracted_size",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 21,
+   "ecarts": [
+    [
+     "filename",
+     "string",
+     null
+    ],
+    [
+     "parent_fuid",
+     "string",
+     null
+    ],
+    [
+     "sha256",
+     "string",
+     null
+    ],
+    [
+     "extracted",
+     "string",
+     null
+    ],
+    [
+     "extracted_cutoff",
+     "bool",
+     null
+    ],
+    [
+     "extracted_size",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 27,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ftp",
+  "rang": 6,
+  "impair": false,
+  "champs": 19,
+  "valeurs": {
+   "accord": 16,
+   "ecarts": [
+    [
+     "mime_type",
+     "string",
+     null
+    ],
+    [
+     "file_size",
+     "count",
+     null
+    ],
+    [
+     "fuid",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 93,
+  "lignes_json": 93,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "http",
+  "rang": 7,
+  "impair": true,
+  "champs": 30,
+  "valeurs": {
+   "accord": 24,
+   "ecarts": [
+    [
+     "info_code",
+     "count",
+     null
+    ],
+    [
+     "info_msg",
+     "string",
+     null
+    ],
+    [
+     "username",
+     "string",
+     null
+    ],
+    [
+     "password",
+     "string",
+     null
+    ],
+    [
+     "orig_filenames",
+     "vector[string]",
+     null
+    ],
+    [
+     "resp_filenames",
+     "vector[string]",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 23,
+   "ecarts": [
+    [
+     "host",
+     "string",
+     "addr"
+    ],
+    [
+     "info_code",
+     "count",
+     null
+    ],
+    [
+     "info_msg",
+     "string",
+     null
+    ],
+    [
+     "username",
+     "string",
+     null
+    ],
+    [
+     "password",
+     "string",
+     null
+    ],
+    [
+     "orig_filenames",
+     "vector[string]",
+     null
+    ],
+    [
+     "resp_filenames",
+     "vector[string]",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 30,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "kerberos",
+  "rang": 8,
+  "impair": false,
+  "champs": 20,
+  "valeurs": {
+   "accord": 14,
+   "ecarts": [
+    [
+     "from",
+     "time",
+     null
+    ],
+    [
+     "cipher",
+     "string",
+     null
+    ],
+    [
+     "client_cert_subject",
+     "string",
+     null
+    ],
+    [
+     "client_cert_fuid",
+     "string",
+     null
+    ],
+    [
+     "server_cert_subject",
+     "string",
+     null
+    ],
+    [
+     "server_cert_fuid",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 20,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 20,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 11,
+  "lignes_json": 11,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "known_certs",
+  "rang": 9,
+  "impair": true,
+  "champs": 6,
+  "valeurs": {
+   "accord": 5,
+   "ecarts": [
+    [
+     "port_num",
+     "port",
+     "count"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 5,
+   "ecarts": [
+    [
+     "port_num",
+     "port",
+     "count"
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 6,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 35,
+  "lignes_json": 35,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "known_hosts",
+  "rang": 10,
+  "impair": false,
+  "champs": 2,
+  "valeurs": {
+   "accord": 2,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 2,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 2,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 253,
+  "lignes_json": 253,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "known_services",
+  "rang": 11,
+  "impair": true,
+  "champs": 5,
+  "valeurs": {
+   "accord": 3,
+   "ecarts": [
+    [
+     "port_num",
+     "port",
+     "count"
+    ],
+    [
+     "port_proto",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 3,
+   "ecarts": [
+    [
+     "port_num",
+     "port",
+     "count"
+    ],
+    [
+     "port_proto",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 5,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 1579,
+  "lignes_json": 1579,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ldap_search",
+  "rang": 12,
+  "impair": false,
+  "champs": 15,
+  "valeurs": {
+   "accord": 11,
+   "ecarts": [
+    [
+     "message_id",
+     "int",
+     "count"
+    ],
+    [
+     "base_object",
+     "string",
+     null
+    ],
+    [
+     "diagnostic_message",
+     "string",
+     null
+    ],
+    [
+     "attributes",
+     "vector[string]",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 15,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 15,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 1,
+  "lignes_json": 1,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "loaded_scripts",
+  "rang": 13,
+  "impair": true,
+  "champs": 1,
+  "valeurs": {
+   "accord": 1,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 1,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 1,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 512,
+  "lignes_json": 512,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "modbus",
+  "rang": 14,
+  "impair": false,
+  "champs": 11,
+  "valeurs": {
+   "accord": 10,
+   "ecarts": [
+    [
+     "exception",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 268,
+  "lignes_json": 268,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "notice",
+  "rang": 15,
+  "impair": true,
+  "champs": 26,
+  "valeurs": {
+   "accord": 14,
+   "ecarts": [
+    [
+     "file_mime_type",
+     "string",
+     null
+    ],
+    [
+     "file_desc",
+     "string",
+     null
+    ],
+    [
+     "proto",
+     "enum",
+     "string"
+    ],
+    [
+     "note",
+     "enum",
+     "string"
+    ],
+    [
+     "p",
+     "port",
+     "count"
+    ],
+    [
+     "n",
+     "count",
+     null
+    ],
+    [
+     "peer_descr",
+     "string",
+     null
+    ],
+    [
+     "remote_location_country_code",
+     "string",
+     null
+    ],
+    [
+     "remote_location_region",
+     "string",
+     null
+    ],
+    [
+     "remote_location_city",
+     "string",
+     null
+    ],
+    [
+     "remote_location_latitude",
+     "double",
+     null
+    ],
+    [
+     "remote_location_longitude",
+     "double",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 15,
+   "ecarts": [
+    [
+     "file_mime_type",
+     "string",
+     null
+    ],
+    [
+     "file_desc",
+     "string",
+     null
+    ],
+    [
+     "note",
+     "enum",
+     "string"
+    ],
+    [
+     "p",
+     "port",
+     "count"
+    ],
+    [
+     "n",
+     "count",
+     null
+    ],
+    [
+     "peer_descr",
+     "string",
+     null
+    ],
+    [
+     "remote_location_country_code",
+     "string",
+     null
+    ],
+    [
+     "remote_location_region",
+     "string",
+     null
+    ],
+    [
+     "remote_location_city",
+     "string",
+     null
+    ],
+    [
+     "remote_location_latitude",
+     "double",
+     null
+    ],
+    [
+     "remote_location_longitude",
+     "double",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 26,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 207,
+  "lignes_json": 207,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ntlm",
+  "rang": 16,
+  "impair": false,
+  "champs": 13,
+  "valeurs": {
+   "accord": 13,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 13,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 13,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 422,
+  "lignes_json": 422,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ntp",
+  "rang": 17,
+  "impair": true,
+  "champs": 19,
+  "valeurs": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 904,
+  "lignes_json": 904,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ocsp",
+  "rang": 18,
+  "impair": false,
+  "champs": 11,
+  "valeurs": {
+   "accord": 9,
+   "ecarts": [
+    [
+     "revoketime",
+     "time",
+     null
+    ],
+    [
+     "revokereason",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 1308,
+  "lignes_json": 1308,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "packet_filter",
+  "rang": 19,
+  "impair": true,
+  "champs": 6,
+  "valeurs": {
+   "accord": 5,
+   "ecarts": [
+    [
+     "failure_reason",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 5,
+   "ecarts": [
+    [
+     "failure_reason",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 6,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 1,
+  "lignes_json": 1,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "pe",
+  "rang": 20,
+  "impair": false,
+  "champs": 17,
+  "valeurs": {
+   "accord": 17,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 17,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 17,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 21,
+  "lignes_json": 21,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "rdp",
+  "rang": 21,
+  "impair": true,
+  "champs": 22,
+  "valeurs": {
+   "accord": 22,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 22,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 22,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 4122,
+  "lignes_json": 4122,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "rfb",
+  "rang": 22,
+  "impair": false,
+  "champs": 16,
+  "valeurs": {
+   "accord": 11,
+   "ecarts": [
+    [
+     "auth",
+     "bool",
+     null
+    ],
+    [
+     "share_flag",
+     "bool",
+     null
+    ],
+    [
+     "desktop_name",
+     "string",
+     null
+    ],
+    [
+     "width",
+     "count",
+     null
+    ],
+    [
+     "height",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 16,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 16,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 3,
+  "lignes_json": 3,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "smb_files",
+  "rang": 23,
+  "impair": true,
+  "champs": 16,
+  "valeurs": {
+   "accord": 13,
+   "ecarts": [
+    [
+     "fuid",
+     "string",
+     null
+    ],
+    [
+     "action",
+     "enum",
+     "string"
+    ],
+    [
+     "prev_name",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 13,
+   "ecarts": [
+    [
+     "fuid",
+     "string",
+     null
+    ],
+    [
+     "action",
+     "enum",
+     "string"
+    ],
+    [
+     "prev_name",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 16,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 13,
+  "lignes_json": 13,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "smb_mapping",
+  "rang": 24,
+  "impair": false,
+  "champs": 10,
+  "valeurs": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 393,
+  "lignes_json": 393,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "smtp",
+  "rang": 25,
+  "impair": true,
+  "champs": 27,
+  "valeurs": {
+   "accord": 15,
+   "ecarts": [
+    [
+     "date",
+     "string",
+     null
+    ],
+    [
+     "from",
+     "string",
+     null
+    ],
+    [
+     "to",
+     "set[string]",
+     null
+    ],
+    [
+     "cc",
+     "set[string]",
+     null
+    ],
+    [
+     "reply_to",
+     "string",
+     null
+    ],
+    [
+     "msg_id",
+     "string",
+     null
+    ],
+    [
+     "in_reply_to",
+     "string",
+     null
+    ],
+    [
+     "subject",
+     "string",
+     null
+    ],
+    [
+     "x_originating_ip",
+     "addr",
+     null
+    ],
+    [
+     "first_received",
+     "string",
+     null
+    ],
+    [
+     "second_received",
+     "string",
+     null
+    ],
+    [
+     "user_agent",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 15,
+   "ecarts": [
+    [
+     "date",
+     "string",
+     null
+    ],
+    [
+     "from",
+     "string",
+     null
+    ],
+    [
+     "to",
+     "set[string]",
+     null
+    ],
+    [
+     "cc",
+     "set[string]",
+     null
+    ],
+    [
+     "reply_to",
+     "string",
+     null
+    ],
+    [
+     "msg_id",
+     "string",
+     null
+    ],
+    [
+     "in_reply_to",
+     "string",
+     null
+    ],
+    [
+     "subject",
+     "string",
+     null
+    ],
+    [
+     "x_originating_ip",
+     "addr",
+     null
+    ],
+    [
+     "first_received",
+     "string",
+     null
+    ],
+    [
+     "second_received",
+     "string",
+     null
+    ],
+    [
+     "user_agent",
+     "string",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 27,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 1188,
+  "lignes_json": 1188,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "snmp",
+  "rang": 26,
+  "impair": false,
+  "champs": 15,
+  "valeurs": {
+   "accord": 13,
+   "ecarts": [
+    [
+     "display_string",
+     "string",
+     null
+    ],
+    [
+     "up_since",
+     "time",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 15,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 15,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 65,
+  "lignes_json": 65,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "software",
+  "rang": 27,
+  "impair": true,
+  "champs": 11,
+  "valeurs": {
+   "accord": 10,
+   "ecarts": [
+    [
+     "software_type",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 10,
+   "ecarts": [
+    [
+     "software_type",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 376,
+  "lignes_json": 376,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ssh",
+  "rang": 28,
+  "impair": false,
+  "champs": 23,
+  "valeurs": {
+   "accord": 17,
+   "ecarts": [
+    [
+     "direction",
+     "enum",
+     null
+    ],
+    [
+     "remote_location_country_code",
+     "string",
+     null
+    ],
+    [
+     "remote_location_region",
+     "string",
+     null
+    ],
+    [
+     "remote_location_city",
+     "string",
+     null
+    ],
+    [
+     "remote_location_latitude",
+     "double",
+     null
+    ],
+    [
+     "remote_location_longitude",
+     "double",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 23,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 23,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 22,
+  "lignes_json": 22,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "ssl",
+  "rang": 29,
+  "impair": true,
+  "champs": 19,
+  "valeurs": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 19,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "stats",
+  "rang": 30,
+  "impair": false,
+  "champs": 27,
+  "valeurs": {
+   "accord": 23,
+   "ecarts": [
+    [
+     "pkts_dropped",
+     "count",
+     null
+    ],
+    [
+     "pkts_link",
+     "count",
+     null
+    ],
+    [
+     "pkt_lag",
+     "interval",
+     null
+    ],
+    [
+     "pkts_filtered",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 27,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 27,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 6,
+  "lignes_json": 6,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "syslog",
+  "rang": 31,
+  "impair": true,
+  "champs": 10,
+  "valeurs": {
+   "accord": 9,
+   "ecarts": [
+    [
+     "proto",
+     "enum",
+     "string"
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 10,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 2378,
+  "lignes_json": 2378,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "weird",
+  "rang": 32,
+  "impair": false,
+  "champs": 11,
+  "valeurs": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "table_paire": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "table_complete": {
+   "accord": 11,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 5000,
+  "lignes_json": 5000,
+  "cellules_changees": 0,
+  "exemples": []
+ },
+ {
+  "journal": "x509",
+  "rang": 33,
+  "impair": true,
+  "champs": 22,
+  "valeurs": {
+   "accord": 20,
+   "ecarts": [
+    [
+     "san_uri",
+     "vector[string]",
+     null
+    ],
+    [
+     "basic_constraints_path_len",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_paire": {
+   "accord": 20,
+   "ecarts": [
+    [
+     "san_uri",
+     "vector[string]",
+     null
+    ],
+    [
+     "basic_constraints_path_len",
+     "count",
+     null
+    ]
+   ]
+  },
+  "table_complete": {
+   "accord": 22,
+   "ecarts": []
+  },
+  "colonnes_absentes": [],
+  "tenu_tsv": true,
+  "tenu_json": true,
+  "lignes": 348,
+  "lignes_json": 348,
+  "cellules_changees": 0,
+  "exemples": []
+ }
+]

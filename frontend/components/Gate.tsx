@@ -104,7 +104,7 @@ export function Depot({ fichier, onFichier, onErreur }: {
       <IconUpload size={30} />
       <span className="drop-title">Déposez un fichier CSV, Excel ou un journal Zeek, ou cliquez pour le choisir</span>
       <span className="drop-hint">CSV · XLSX · XLS · journal Zeek (.log, .log.gz) — {MAX_MO} Mo au plus</span>
-      <input ref={input} type="file" accept=".csv,.xlsx,.xls,.log,.gz" className="hidden"
+      <input ref={input} type="file" accept=".csv,.xlsx,.xls,.log,.gz,.json,.jsonl,.ndjson" className="hidden"
              onChange={(e) => e.target.files?.[0] && choisir(e.target.files[0])} />
     </div>
   );

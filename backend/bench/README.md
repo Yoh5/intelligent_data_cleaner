@@ -440,3 +440,40 @@ La table est construite sur **la moitié paire** des journaux et mesurée sur la
 - **ZJ3** — avec la table de la moitié paire : ≥ 95 % ; verdict identique au TSV
   sur les 17 journaux impairs.
 - **ZJ4** — aucune cellule changée : chaque cellule livrée vaut la cellule reçue.
+
+## Journaux Zeek en JSON (issue #3) — résultats du 04/12/2026
+
+`bench/zeek_json.py`, `bench/resultats-zeek-json.json` : 34 journaux réels, 44 687
+lignes, convertis en JSON comme Zeek l'écrit, comparés au même journal en TSV.
+
+| régime de typage | journaux | colonnes de contrat identiques | colonnes absentes du JSON | type faux (colonnes présentes) |
+|---|---|---|---|---|
+| valeurs JSON seules | 34 | 434/518 (83,8 %) | 72 | 12/446 (2,7 %) |
+| valeurs JSON seules | 17 impairs | 229/277 (82,7 %) | 38 | 10/239 (4,2 %) |
+| table de la moitié paire | 17 impairs | 231/277 (83,4 %) | 38 | 8/239 (3,3 %) |
+| table livrée (les 34, circulaire) | 34 | 518/518 | 0 | 0 |
+
+- **ZJ1 juste** : l'échantillon `conn` donne le même contrat (types, bornes, formes,
+  nullabilité, clé) et le même verdict qu'en TSV, pour les usages base, tableau et
+  modèle (`tests/test_zeek_json.py`).
+- **ZJ2 juste en chiffre** (82,7 % ≥ 80 %) **mais pas pour la raison prévue** : la
+  première cause d'écart n'est pas `enum`/`string` mais les **colonnes absentes**.
+  Un champ jamais renseigné dans les 5 000 lignes n'apparaît pas du tout en JSON ;
+  sa colonne disparaît (38 sur 277). Parmi les colonnes présentes, les types faux
+  sont bien `enum` lu `string` (7) — plus 3 ports lus comme compteurs, non prévus.
+- **ZJ3 RÉFUTÉE** (83,4 % contre ≥ 95 % prévus). Chaque fichier est un type de
+  journal différent : la moitié paire ne dit rien des champs propres aux impairs,
+  ni de leur liste. La table n'aide que pour un type de journal **déjà vu** — d'où
+  la table livrée, construite sur les 34 types, qui rétablit les colonnes absentes
+  et les types (100 %, mesure circulaire, pour mémoire). Verdict identique au TSV
+  dans **34/34** journaux, avec ou sans table.
+- **ZJ4 juste** : 0 cellule changée sur 44 687 lignes.
+
+Deux défauts trouvés en route, corrigés et figés en test : `fuid` d'`analyzer.log`
+disparaissait (jamais renseigné) et décalait toute comparaison par position ; et un
+`ts` ISO 8601 (`json_timestamps=TS_ISO8601`) que la table disait `time` était
+converti en nombre, donc entièrement vidé — la vérification l'a signalé
+(`valeurs_detruites`, contrat non tenu) ; désormais quand la table contredit les
+valeurs JSON, les valeurs l'emportent et l'horodatage reste du texte, fuseau compris.
+La détection d'un JSON Zeek demande `ts` et un nom propre à Zeek, ou une majorité de
+noms Zeek connus ; sans `ts` (`loaded_scripts`), seul le nom du fichier tranche.
