@@ -416,3 +416,27 @@ verdict restait « non tenu » seulement grâce à `ville` et `age`. **MIL2 just
 `montant` dans les 3 graines, verdict juste 12/12, 0 cassée, 0 doublon restant,
 0 signal sur les 9 fichiers réels. Rien n'est converti : `1.200` reste ambigu
 (1,2 ou 1 200), c'est une convention à déclarer.
+
+## Journaux Zeek en JSON (issue #3) — prévisions figées le 04/12/2026, AVANT mesure
+
+Un journal Zeek en JSON (`LogAscii::use_json=T`) n'a pas de ligne `#types` : il faut
+**inférer** ce que le TSV déclare. Deux sources, dans cet ordre : une table des
+champs standard de Zeek (nom → type, par type de journal quand le nom est ambigu :
+`host`, `version`, `service`, `from`, `path`), puis le type des valeurs JSON (booléen,
+entier, flottant, liste, adresse IP, date ISO). La note du rapport dit, champ par
+champ, d'où vient le type.
+
+Mesure : les 34 journaux réels de `corpus-public/securite/zeek` (5 000 lignes
+chacun), convertis en JSON comme Zeek l'écrirait (champ non renseigné omis,
+conteneur vide `[]`), puis passés au contrat ; on compare au même journal en TSV.
+La table est construite sur **la moitié paire** des journaux et mesurée sur la
+**moitié impaire**, pour ne pas mesurer une table sur les fichiers qui l'ont faite.
+
+- **ZJ1** — échantillon `conn` du test : même contrat (types, bornes, formes), même
+  verdict qu'en TSV.
+- **ZJ2** — moitié impaire, valeurs JSON seules (sans table) : au moins 80 % des
+  champs reçoivent la même colonne de contrat qu'en TSV ; les écarts sont `enum` lu
+  `string` (le JSON ne les distingue pas) et `count`/`int` confondus.
+- **ZJ3** — avec la table de la moitié paire : ≥ 95 % ; verdict identique au TSV
+  sur les 17 journaux impairs.
+- **ZJ4** — aucune cellule changée : chaque cellule livrée vaut la cellule reçue.
