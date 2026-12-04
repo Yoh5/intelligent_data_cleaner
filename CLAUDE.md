@@ -289,6 +289,16 @@ valid setitem key, a Series built from a scalar is read-only, and `to_datetime` 
 year 1200 then overflows on the ns cast. Before pushing anything that touches pandas
 masks or dtypes, run the suite in a throwaway venv with the CI's install line.
 
+**Hard series (`bench/defauts_durs.py`, `--serie durs`, 04/12/2026)** — thousands
+separators, glued units, `-999` sentinels, typos, mojibake, near-duplicates. It
+refuted the verdict: usage `modele` said "held 100/100" on unusable output, because
+the inferred contract retreats `MAD 29` columns to `string` and the output then
+holds that weakened contract. Fixed by `Contrat.quantites_typees` (set by usages
+`base`/`modele`) + blocking `quantite_en_texte` in `verify`, measured by
+`contract.nombres_habilles` — which fires only when EVERY value is a number (bare or
+dressed), so code columns like `StockCode` still retreat silently. Still open: one
+`FÃ¨s` makes `casse_porteuse` freeze case repair for the whole column.
+
 **I wrote both the tool and the bench.** 100 % means "none of the defects I thought
 of survives", not "it cleans everything". Extend the defect catalogue before quoting it.
 

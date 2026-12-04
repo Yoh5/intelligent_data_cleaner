@@ -170,3 +170,21 @@ ne casse rien quand elle ne comprend pas (sauf l'interaction ci-dessus). Elle ne
    signaler — avant que `casse_porteuse` ne s'en serve ;
 4. lire milliers et unités : une décision de convention, comme `(1200)`, donc à
    proposer, pas à appliquer d'office.
+
+## Correction du 04/12/2026 : une quantité en texte bloque base et modèle
+
+Piste 2 appliquée. `contract.nombres_habilles` compte, dans une colonne déclarée
+texte, les valeurs qui sont des nombres écrits avec une unité ou des milliers
+groupés — **seulement si toute la colonne est faite de nombres** (nus ou
+habillés), ce qui laisse `StockCode` (`15044B`) reculer sur `string` comme avant.
+Les usages `base` et `modele` portent `Contrat.quantites_typees=True` ;
+`verify` lève alors la violation bloquante `quantite_en_texte`. Rien n'est
+converti : la virgule qui groupe des milliers reste une convention à confirmer.
+
+Re-mesure (`bench/resultats-durs-v2.json`, graines 7, 8, 9) : le verdict de la
+passe est **juste dans 12 cas sur 12** (« non tenu » partout, la sortie n'est
+jamais prête), contre 6 sur 12 avant. Série simple inchangée : 100 %, 0 cellule
+cassée, « tenu 100/100 » juste. HD1 l'était donc pour une raison réparable.
+
+Restent ouverts : sentinelles `-999` (signalées hors plage, pas bloquantes),
+fautes de frappe, mojibake et son effet sur `casse_porteuse` (pistes 3 et 4).

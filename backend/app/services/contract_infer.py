@@ -61,12 +61,14 @@ USAGES: Dict[str, Dict[str, Any]] = {
         "imputation_max": 0.10,
         "lignes_perdues_max": 0.05,
         "exige_cle": False,
+        "quantites_typees": True,
     },
     "base": {
         "libelle": "charger en base de données",
         "imputation_max": 0.0,
         "lignes_perdues_max": 0.0,
         "exige_cle": True,
+        "quantites_typees": True,
     },
     "tableau": {
         "libelle": "alimenter un tableau de bord",
@@ -742,6 +744,7 @@ def inferer(analysis: Dict[str, Any], df: pd.DataFrame,
         imputation_max=budget,
         usage=usage,
         cle_exigee=bool(reglage["exige_cle"]),
+        quantites_typees=bool(reglage.get("quantites_typees", False)),
     )
 
     if cands:

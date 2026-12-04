@@ -38,6 +38,7 @@ Déterministe, sans réseau, sans LLM.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -149,13 +150,13 @@ FORMES: Dict[str, str] = {
 BLOQUANTES = frozenset({
     "colonne_absente", "type_inconvertible", "cle_non_unique",
     "marqueur_vide_en_valeur", "colonne_supprimee", "cle_absente",
-    "valeurs_detruites",
+    "valeurs_detruites", "quantite_en_texte",
 })
 PLAFOND_BLOQUANT = 55
 
 POIDS = {
     "colonne_absente": 25, "type_inconvertible": 20, "cle_non_unique": 20,
-    "cle_absente": 20, "valeurs_detruites": 20,
+    "cle_absente": 20, "valeurs_detruites": 20, "quantite_en_texte": 20,
     "marqueur_vide_en_valeur": 15, "colonne_supprimee": 20,
     "doublons_lignes": 12, "taux_nul_depasse": 10, "imputation_excessive": 12,
     "masse_ponctuelle": 12, "lignes_perdues": 15, "hors_domaine": 8,
@@ -256,6 +257,13 @@ class Contrat:
     #: fois, ces colonnes n'ont pas porté deux fois la même valeur. Choisir
     #: revient à qui sait ce que les lignes représentent.
     cles_candidates: List[List[str]] = field(default_factory=list)
+    #: Une colonne de QUANTITÉS livrée en texte est-elle rédhibitoire ? Porté
+    #: par le contrat (comme `cle_exigee`), fixé par l'usage. Le banc l'a montré
+    #: le 04/12/2026 : devant `MAD 29` et `1 234.56`, l'inférence recule la
+    #: colonne sur `string` — à raison, convertir détruirait — puis la sortie
+    #: tient ce contrat reculé et l'usage « modèle » se disait « tenu 100/100 »
+    #: sur des montants inutilisables. Voir `nombres_habilles`.
+    quantites_typees: bool = False
 
     def par_nom(self) -> Dict[str, ContratColonne]:
         return {c.nom: c for c in self.colonnes}
@@ -521,6 +529,48 @@ def lire_dates(s: pd.Series, format_date: Optional[str] = None) -> pd.Series:
     return conv.where(porte)
 
 
+#: Un nombre « habillé » : une unité ou une devise collée, et/ou des milliers
+#: groupés par une espace, une espace insécable ou une virgule. Le cœur doit
+#: être un nombre à point décimal ; `15044B` ou `A12` n'en sont jamais.
+_UNITE = r"(?:€|\$|£|%|MAD|DH|DHS|EUR|USD|GBP|kg|g|km|m)"
+_COEUR = r"[+-]?(?:\d{1,3}(?:[   ,]\d{3})+|\d+)(?:\.\d+)?"
+_HABILLE = re.compile(rf"^(?:{_UNITE}\s?)?{_COEUR}(?:\s?{_UNITE})?$", re.IGNORECASE)
+_NU = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
+
+
+def nombres_habilles(valeurs) -> Tuple[int, List[str]]:
+    """Combien de valeurs sont des nombres habillés, dans une colonne qui ne
+    contient QUE des nombres (nus ou habillés). 0 sinon.
+
+    La condition « que des nombres » est ce qui sépare `MAD 29` de `15044B` :
+    une colonne de références (Online Retail, `StockCode`) contient des valeurs
+    qui ne sont pas des nombres du tout, et reculer sur `string` y est juste.
+    Ici, chaque valeur EST une quantité ; seule l'écriture empêche de la lire.
+    On ne convertit rien : décider qu'une virgule groupe des milliers est une
+    convention, comme `(1200)` en comptabilité. On mesure, on bloque, on nomme.
+    """
+    habilles: List[str] = []
+    vus = 0
+    for v in valeurs:
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            continue
+        t = str(v).strip()
+        if not t:
+            continue
+        vus += 1
+        if _NU.match(t):
+            continue
+        if not _HABILLE.match(t):
+            return 0, []
+        habilles.append(t)
+    if not habilles or len(habilles) == vus:
+        # Aucune, ou rien que des habillées sans un seul nombre nu : sans nombre
+        # nu, rien ne prouve que la colonne est une quantité (« 12 kg » seul
+        # peut être un libellé de produit).
+        return 0, []
+    return len(habilles), sorted(set(habilles))[:3]
+
+
 def part_convertible(s: pd.Series, type_: str,
                      format_date: Optional[str] = None) -> Tuple[float, List[Any]]:
     """Part des valeurs non nulles qui tiennent le type, et jusqu'à 3 exemples
@@ -666,6 +716,22 @@ def verify(df: pd.DataFrame, contrat: Contrat,
                 mesure=round(1 - part, 4), exemples=exemples))
         else:
             r.satisfait.append(f"« {nom} » tient entièrement le type {cc.type}")
+
+        # 1 bis. Une quantité livrée en texte (usages qui l'interdisent).
+        if contrat.quantites_typees and cc.type in ("string", "category"):
+            combien, formes = nombres_habilles(s)
+            if combien:
+                r.violations.append(Violation(
+                    "quantite_en_texte", nom,
+                    f"« {nom} » : toutes les valeurs sont des nombres, mais "
+                    f"{combien} sont écrits avec une unité ou un séparateur de "
+                    f"milliers ({', '.join(repr(x) for x in formes)}) : la "
+                    f"colonne est livrée en texte et aucun calcul ne la lira. "
+                    f"Rien n'est converti d'office (une virgule qui groupe des "
+                    f"milliers est une convention) : confirmez-la et "
+                    f"convertissez, ou déclarez que cette colonne n'est pas une "
+                    f"quantité",
+                    mesure=round(combien / n, 4), exemples=formes))
 
         # 2. Un marqueur de vide assis dans une cellule non nulle. C'est le
         #    défaut qui passe tous les contrôles de complétude : la cellule est
