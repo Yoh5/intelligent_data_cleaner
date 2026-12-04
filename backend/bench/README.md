@@ -89,3 +89,32 @@ Avant correction, le verdict de la passe était **faux deux fois sur quatre**.
 - **Pas encore de comparaison avec Great Expectations, Pandera ou Soda.** Ce
   sont des vérificateurs plutôt que des nettoyeurs : la comparaison juste porte
   sur la DÉTECTION des défauts, à ajouter.
+
+## Série dure — prévisions figées le 04/12/2026, AVANT toute mesure
+
+`bench/defauts_durs.py`, `python -m bench.run --serie durs`. Six familles que la
+série simple n'avait pas : séparateurs de milliers (`1 234.56`, `1,234.56`),
+unités collées (`123.45 €`, `MAD 123.45`), sentinelles numériques de l'inconnu
+(`-999`, `9999`), fautes de frappe dans une catégorie (`Rbat`), mojibake (`FÃ¨s`),
+quasi-doublons (une copie dont une catégorie ne diffère que par la casse ou des
+espaces). Écrites par l'auteur de l'outil : la limite déjà dite tient toujours.
+
+Ce que j'attends de la **passe sous contrat** (usage base), famille par famille :
+
+| famille | prévision | pourquoi |
+|---|---|---|
+| milliers | **manquée** | rien dans la passe ne lit un séparateur de milliers ; la virgule seule est lue comme décimale |
+| unite | **manquée** | la colonne devient mixte : elle reste texte ou ces cellules sont vidées |
+| sentinelle | **manquée** | `-999` est un entier valide ; rien ne dit que c'est l'inconnu |
+| faute | **manquée** | aucune correction de fautes, et c'est voulu (une catégorie rare est peut-être juste) |
+| mojibake | **manquée** | le fichier est lu en UTF-8 valide : rien ne signale l'erreur |
+| quasi_doublon | **retiré** | casse et espaces sont réparés avant la déduplication |
+
+Les deux hypothèses qui comptent, plus que le taux de réparation :
+
+- **HD1 — le verdict reste juste.** Quand la passe ne répare pas, elle doit dire
+  « contrat non tenu ». Réfutée si elle se dit prête alors que le banc dit non.
+- **HD2 — aucune cellule saine cassée.** Réfutée si un seul piège change (code à
+  zéro initial, identifiant, booléen, valeur extrême vraie, catégorie rare juste).
+
+L'ancienne boucle et le carnet pandas sont mesurés aussi, sans prévision écrite.

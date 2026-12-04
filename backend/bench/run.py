@@ -17,6 +17,7 @@ from typing import List
 
 from bench import concurrents, donnees
 from bench.defauts import abimer
+from bench.defauts_durs import abimer_durs
 from bench.mesure import Mesure, mesurer
 
 CORPUS = Path(__file__).resolve().parents[2] / "corpus-public"
@@ -31,12 +32,12 @@ def jeux(nom: str, graine: int):
             yield t
 
 
-def lancer(jeu: str = "tous", graines=(7,), nettoyeurs=None) -> List[Mesure]:
+def lancer(jeu: str = "tous", graines=(7,), nettoyeurs=None, serie: str = "simple") -> List[Mesure]:
     nettoyeurs = nettoyeurs or list(concurrents.NETTOYEURS)
     mesures: List[Mesure] = []
     for g in graines:
         for verite in jeux(jeu, g):
-            ech = abimer(verite, graine=g + 100)
+            ech = (abimer_durs if serie == "durs" else abimer)(verite, graine=g + 100)
             for n in nettoyeurs:
                 (sortie, verdict, detail), duree, err = concurrents.executer(n, ech.octets, f"{verite.nom}.csv")
                 profil = concurrents.PROFILS.get(n, "base")
@@ -89,11 +90,12 @@ def main(argv=None) -> int:
     p.add_argument("--jeu", default="tous", choices=["tous", "synthetique", "titanic"])
     p.add_argument("--graines", nargs="+", type=int, default=[7])
     p.add_argument("--nettoyeurs", nargs="+", choices=list(concurrents.NETTOYEURS))
+    p.add_argument("--serie", default="simple", choices=["simple", "durs"])
     p.add_argument("--json", metavar="FICHIER")
     a = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    mesures = lancer(a.jeu, a.graines, a.nettoyeurs)
+    mesures = lancer(a.jeu, a.graines, a.nettoyeurs, a.serie)
     print(tableau(mesures))
     print(detail(mesures))
     if a.json:
