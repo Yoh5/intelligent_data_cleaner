@@ -300,3 +300,25 @@ expliquaient les « 1-2 fautes corrigées » attribuées à la passe sous contra
 haut ; elle en corrige en fait **0**, comme prévu. `_faute` perd une lettre quand
 les deux lettres sont identiques ; `resultats-durs-v2.json` est re-mesuré avec ce
 générateur (verdict toujours juste 12/12).
+
+## Domaine proposé quand une variante est suspecte — prévisions figées le 04/12/2026, AVANT mesure
+
+Un domaine copié des modalités observées est satisfait par construction : il ne
+contrôle rien (c'est pourquoi l'inférence ne le propose pas d'office). Ce qui
+donne l'avantage à GE et Pandera, c'est un domaine **qui exclut quelque chose**.
+Règle : dans une colonne `category`, une modalité est **suspecte** si une autre
+modalité est au moins 10 fois plus fréquente et qu'elle en est soit une graphie à
+une opération près (lettre perdue, ajoutée, changée, deux lettres inversées ;
+modalités de 4 lettres et plus, casse ignorée), soit la même mal décodée (UTF-8
+relu en Latin-1 ou cp1252). S'il y en a, l'inférence propose le domaine des autres
+modalités (une graphie par groupe de casse), et le dit. Rien n'est corrigé : une
+modalité rare peut être juste. Un domaine déclaré sert aussi à harmoniser la casse
+(`rabat` → la graphie du domaine), ce qui contourne `casse_porteuse`.
+
+- **DOM1** — série dure : fautes et mojibake des colonnes `category` nommés
+  (`hors_domaine`) dans les 6 cas ; verdict toujours juste 12/12.
+- **DOM2** — graine 9 : plus aucune cellule cassée, quasi-doublons tous retirés
+  (l'interaction mojibake → `casse_porteuse` disparaît).
+- **DOM3** — série simple inchangée : 100 %, 0 cassée, « tenu » juste.
+- **DOM4** — corpus public (5 fichiers) et corpus de pathologies : aucune valeur
+  légitime déclarée suspecte. Réfutée au premier faux suspect.
