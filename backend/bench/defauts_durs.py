@@ -7,7 +7,8 @@ prévisions (voir `bench/README.md`).
 
 | défaut          | rôles touchés           | ce qui est écrit                 | réparation juste      |
 |-----------------|-------------------------|----------------------------------|-----------------------|
-| milliers        | nombre ≥ 1000           | `1 234.56`, `1,234.56`           | `1234.56`             |
+| milliers        | nombre ≥ 1000           | `1 234.56`, `1,234.56`,          | `1234.56`             |
+|                 |                         | `1 234,56`, `1 234,56`, `1.234,56` |               |
 | unite           | nombre                  | `123.45 €`, `MAD 123.45`         | `123.45`              |
 | sentinelle      | inconnu d'une colonne   | `-999`, `9999`                   | une cellule vide      |
 |                 | entière ou numérique    |                                  |                       |
@@ -89,8 +90,12 @@ def abimer_durs(v: Verite, graine: int = 11) -> Echantillon:
                 while ent:
                     groupes.insert(0, ent[-3:])
                     ent = ent[:-3]
-                sep = " " if rng.random() < .5 else ","
-                brut.at[i, col] = signe + sep.join(groupes) + ("." + dec if dec else "")
+                # Cinq écritures réelles (issue #1) : décimale point avec espace ou
+                # virgule de milliers ; décimale virgule avec espace, espace fine
+                # insécable (U+202F) ou point de milliers.
+                sep, virgule = [(" ", "."), (",", "."), (" ", ","),
+                                (" ", ","), (".", ",")][int(rng.integers(5))]
+                brut.at[i, col] = signe + sep.join(groupes) + (virgule + dec if dec else "")
                 noter(i, col, "milliers")
             for i in tirer(col, presents):
                 x = str(s.iat[i])

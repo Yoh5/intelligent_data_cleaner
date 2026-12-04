@@ -388,3 +388,20 @@ et la vérification ne compte pas ces vides comme des valeurs détruites.
 Limite : seules les valeurs « tout en 9 » sont cherchées. `-1`, `0` ou `-9998`
 comme code d'inconnu passent ; les deviner sur la seule forme ferait autant de faux
 signaux que de vrais.
+
+## Milliers à la française (issue #1) — prévisions figées le 04/12/2026, AVANT mesure
+
+La famille `milliers` de la série dure ne connaissait que `1 234.56` et
+`1,234.56`. Elle tire désormais parmi cinq écritures : espace, virgule (décimale
+point), et à la française espace, espace fine insécable U+202F et point (décimale
+virgule) : `1 200,5`, `1 200,5`, `1.200,5`. Ajoutée à la série dure et non à la
+série simple, pour que les résultats du 16/11 restent reproductibles.
+
+- **MIL1** — `nombres_habilles` ne connaît que la décimale point : une seule cellule
+  `1 200,5` lui fait dire « pas une colonne de nombres », donc plus de
+  `quantite_en_texte` sur `montant`. Le verdict reste « non tenu » grâce aux
+  autres violations (unités, sentinelles…), mais `montant` n'est plus nommé.
+- **MIL2** — aucune cellule cassée : la passe laisse la colonne en texte, elle ne
+  lit pas `1.200,5` comme 1,2.
+- Si MIL1 se confirme, la correction est d'apprendre la décimale virgule à
+  `nombres_habilles` — et c'est mesuré à nouveau ensuite.
