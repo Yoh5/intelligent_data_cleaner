@@ -25,7 +25,8 @@ jobs:
           # pyarrow : le livrable Parquet de la passe sous contrat.
           # scikit-learn : sans lui, les 14 tests de la chaine de preparation
           # (dont le test anti-fuite, qui EXECUTE le script) se sautent en silence.
-          pip install pandas numpy openpyxl pyarrow fastapi "pydantic>=2" pydantic-settings \
+          # opentelemetry-api<1.46 : la 1.46.0 casse la telemetrie de FastAPI (get_logger, TypeError sur toute requete, meme une appli vide) - 04/12/2026.
+          pip install pandas numpy openpyxl pyarrow fastapi "opentelemetry-api<1.46" "pydantic>=2" pydantic-settings \
                       python-multipart httpx openai pytest scikit-learn
       - name: Run tests
         # -rs : chaque test saute dit pourquoi, pour qu aucun ne se saute en silence.

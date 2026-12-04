@@ -1,4 +1,6 @@
 fastapi>=0.109.0
+# 1.46.0 casse la télémétrie de FastAPI (get_logger, TypeError sur toute requête) — 04/12/2026
+opentelemetry-api<1.46
 uvicorn[standard]>=0.27.0
 pydantic>=2.6.0
 pydantic-settings>=2.1.0
