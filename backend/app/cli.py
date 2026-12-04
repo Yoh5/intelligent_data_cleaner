@@ -59,7 +59,8 @@ def _charger_contrat(chemin: Optional[str]) -> Optional[Dict[str, Any]]:
 
 
 def controler(fichier: str, usage: str, contrat: Optional[str],
-              cle: Optional[List[str]] = None) -> Dict[str, Any]:
+              cle: Optional[List[str]] = None,
+              sentinelles: Optional[Dict[str, List[str]]] = None) -> Dict[str, Any]:
     p = Path(fichier)
     if not p.is_file():
         raise Indecidable(f"fichier introuvable : {p}")
@@ -76,7 +77,8 @@ def controler(fichier: str, usage: str, contrat: Optional[str],
                           f"(attendu : {', '.join(sorted(contract_infer.USAGES))})")
     try:
         return asyncio.run(agent_contrat.run(p.read_bytes(), p.name,
-                                             usage=usage, contrat=declare, cle=cle))
+                                             usage=usage, contrat=declare, cle=cle,
+                                             sentinelles=sentinelles))
     except ValueError as e:
         raise Indecidable(f"{p.name} : {e}")
     except Exception as e:
@@ -206,6 +208,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     c.add_argument("--cle", metavar="COL[+COL]",
                    help="la clé que vous déclarez, à la place de celle qui est inférée "
                         "(composite : ts+uid). Elle est vérifiée sur le fichier")
+    c.add_argument("--sentinelles", action="append", metavar="COL=V[,V]",
+                   help="valeurs qui veulent dire « inconnu » dans COL (age=-999,9999) : "
+                        "elles deviennent des vides. Répétable")
     c.add_argument("--json", action="store_true", help="verdict en JSON sur la sortie standard")
     c.add_argument("--sortie", metavar="DOSSIER",
                    help="écrire là les données réparées, le Parquet et le contrat")
@@ -240,7 +245,15 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         cle = [c.strip() for c in args.cle.split("+") if c.strip()] if args.cle else None
-        res = controler(args.fichier, args.usage, args.contrat, cle)
+        sentinelles = None
+        for decl in args.sentinelles or []:
+            col, egal, vals = decl.partition("=")
+            if not egal or not col.strip() or not vals.strip():
+                raise Indecidable(f"--sentinelles {decl!r} : attendu COL=V[,V]")
+            sentinelles = sentinelles or {}
+            sentinelles.setdefault(col.strip(), []).extend(
+                v.strip() for v in vals.split(",") if v.strip())
+        res = controler(args.fichier, args.usage, args.contrat, cle, sentinelles)
         ecrits = _ecrire(res, args.fichier, args.sortie) if args.sortie else []
     except Indecidable as e:
         print(f"indécidable : {e}", file=sys.stderr)

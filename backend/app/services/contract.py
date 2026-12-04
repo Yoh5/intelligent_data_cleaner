@@ -160,6 +160,7 @@ POIDS = {
     "marqueur_vide_en_valeur": 15, "colonne_supprimee": 20,
     "doublons_lignes": 12, "taux_nul_depasse": 10, "imputation_excessive": 12,
     "masse_ponctuelle": 12, "lignes_perdues": 15, "hors_domaine": 8,
+    "sentinelle_numerique": 12,
     "hors_plage": 8, "hors_forme": 10, "collision_de_casse": 6, "colonne_inattendue": 2,
 }
 
@@ -206,6 +207,12 @@ class ContratColonne:
     #: dans la colonne ne permet de les distinguer. Un outil qui tranche à la
     #: place de l'utilisateur se trompe en silence une fois sur deux.
     politique_aberrantes: str = "signaler"
+    #: Les valeurs qui, dans CETTE colonne, veulent dire « inconnu » (`-999`,
+    #: `9999`). Déclarées, elles deviennent des vides à la réparation ; jamais
+    #: d'office, parce que `999` est parfois un vrai montant. La vérification les
+    #: repère seule (`sentinelles_numeriques`) et les signale tant qu'elles ne
+    #: sont pas déclarées.
+    sentinelles: Optional[List[str]] = None
 
     def __post_init__(self) -> None:
         if self.type not in TYPES:
@@ -571,6 +578,69 @@ def nombres_habilles(valeurs) -> Tuple[int, List[str]]:
     return len(habilles), sorted(set(habilles))[:3]
 
 
+_TOUT_EN_9 = re.compile(r"^-?9{2,}(?:\.0+)?$")
+
+
+def est_sentinelle_declaree(texte: pd.Series, cc: Optional["ContratColonne"]) -> pd.Series:
+    """Masque des cellules égales (en nombre) à une sentinelle déclarée."""
+    if cc is None or not cc.sentinelles:
+        return pd.Series(False, index=texte.index)
+    cibles = set()
+    for v in cc.sentinelles:
+        try:
+            cibles.add(float(v))
+        except (TypeError, ValueError):
+            pass
+    nombres = pd.to_numeric(texte.astype(str).str.strip(), errors="coerce")
+    return texte.notna() & nombres.isin(cibles)
+
+
+def sentinelles_numeriques(s: pd.Series) -> Tuple[int, List[str]]:
+    """Combien de cellules portent une valeur « tout en 9 » qui veut dire inconnu.
+
+    Quatre conditions, toutes nécessaires : la valeur est faite de 9 (`99`, `-999`,
+    `9999`) ; elle est **répétée** (un 999 unique est plus probablement une
+    mesure) ; elle sort de l'intervalle interquartile ×3 des **autres** valeurs
+    (un âge de 99 ans reste dans la plage des âges) ; et elle en est **isolée** :
+    plus de 3 écarts interquartiles la séparent de la valeur réelle la plus proche
+    (sinon c'est un plafond de saisie, pas un inconnu). Le banc (série dure,
+    04/12/2026) avait `-999` et `9999` dans `age` : la passe les gardait comme
+    des âges, signalés au mieux comme « valeurs extrêmes », et toute moyenne
+    calculée ensuite était fausse.
+
+    Mesurée sur le texte des cellules, donc aussi dans une colonne restée en
+    texte (`age` du Titanic, à cause d'un `MAD 14`).
+    """
+    if pd.api.types.is_bool_dtype(s):
+        return 0, []
+    texte = s.dropna().astype(str).str.strip()
+    if texte.empty:
+        return 0, []
+    neuf = texte.str.match(_TOUT_EN_9).fillna(False).astype(bool)
+    if not bool(neuf.any()):
+        return 0, []
+    nombres = pd.to_numeric(texte, errors="coerce")
+    autres = nombres[~neuf & nombres.notna()]
+    if len(autres) < 10:
+        return 0, []
+    q1, q3 = float(autres.quantile(.25)), float(autres.quantile(.75))
+    iqr = q3 - q1
+    if iqr <= 0:
+        return 0, []
+    bas, haut = q1 - 3 * iqr, q3 + 3 * iqr
+    total, vues = 0, []
+    for valeur, n in nombres[neuf].value_counts().items():
+        # ISOLÉE, pas seulement hors plage : `hours_per_week = 99` de UCI Adult
+        # (85 lignes) est un plafond de saisie — « 99 heures ou plus » — et 98, 97
+        # existent juste en dessous. Un code d'inconnu, lui, est loin de toute
+        # vraie valeur (`9999` face à des âges qui s'arrêtent à 80).
+        ecart = float((autres - valeur).abs().min())
+        if n >= 2 and (valeur < bas or valeur > haut) and ecart > 3 * iqr:
+            total += int(n)
+            vues.append(sorted(set(texte[neuf & (nombres == valeur)]))[0])
+    return total, sorted(vues)[:3]
+
+
 def part_convertible(s: pd.Series, type_: str,
                      format_date: Optional[str] = None) -> Tuple[float, List[Any]]:
     """Part des valeurs non nulles qui tiennent le type, et jusqu'à 3 exemples
@@ -716,6 +786,19 @@ def verify(df: pd.DataFrame, contrat: Contrat,
                 mesure=round(1 - part, 4), exemples=exemples))
         else:
             r.satisfait.append(f"« {nom} » tient entièrement le type {cc.type}")
+
+        # 1 ter. Des « tout en 9 » qui veulent dire inconnu, comptés comme mesures.
+        combien, formes = sentinelles_numeriques(s.mask(est_sentinelle_declaree(s, cc)))
+        if combien:
+            r.violations.append(Violation(
+                "sentinelle_numerique", nom,
+                f"« {nom} » : {combien} cellule(s) valent "
+                f"{' / '.join(formes)} — un nombre fait de 9, répété, hors de "
+                f"l'intervalle des autres valeurs : la marque habituelle d'un "
+                f"inconnu. Compté comme une mesure, il fausse toute moyenne. Rien "
+                f"n'est vidé d'office : déclarez-les dans « sentinelles » pour qu'ils "
+                f"deviennent des vides, ou confirmez que ce sont des valeurs",
+                mesure=round(combien / n, 4), exemples=formes))
 
         # 1 bis. Une quantité livrée en texte (usages qui l'interdisent).
         if contrat.quantites_typees and cc.type in ("string", "category"):
@@ -939,6 +1022,8 @@ def _base_equivalente(origine: pd.DataFrame,
             continue
         texte = s.where(s.isna(), s.astype(str))
         vide = texte.notna() & est_vide(texte.fillna(""), marqueurs)
+        if contrat is not None:
+            vide = vide | est_sentinelle_declaree(texte, contrat.par_nom().get(nom))
         vue[nom] = s.mask(vide)
         k = texte if garde_espaces else texte.str.strip()
         cle[nom] = (k if nom in casse else k.str.lower()).mask(vide)

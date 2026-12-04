@@ -45,7 +45,8 @@ import numpy as np
 import pandas as pd
 
 from app.services.contract import (FORMES, MARQUEURS_VIDES, Contrat, casse_porteuse,
-                                   ContratColonne, convertir, marqueurs_de)
+                                   ContratColonne, convertir, est_sentinelle_declaree,
+                                   marqueurs_de)
 
 #: Dès qu'une valeur est imputée, on ajoute une colonne indicatrice. Imputer
 #: sans trace rend une valeur inventée indiscernable d'une valeur observée ;
@@ -134,6 +135,26 @@ def vider_les_marqueurs(df: pd.DataFrame, j: Journal,
 #: Écart de fréquence en dessous duquel deux graphies sont considérées à
 #: égalité, et où la casse tranche plutôt que le comptage.
 QUASI_EGALITE = 0.25
+
+
+def vider_les_sentinelles(df: pd.DataFrame, contrat: Contrat,
+                          j: Journal) -> pd.DataFrame:
+    """Les sentinelles DÉCLARÉES (`-999`, `9999`) deviennent de vrais vides.
+
+    Jamais d'office : seule la déclaration de la colonne en décide. Juste après
+    les marqueurs, pour la même raison qu'eux : laissées en place, elles
+    tireraient une moyenne ou une médiane d'imputation."""
+    for cc in contrat.colonnes:
+        if not cc.sentinelles or cc.nom not in df.columns:
+            continue
+        masque = est_sentinelle_declaree(df[cc.nom], cc)
+        n = int(masque.sum())
+        if n:
+            df.loc[masque, cc.nom] = np.nan
+            j.fait("sentinelles", cc.nom,
+                   f"{n} cellules valant {' / '.join(cc.sentinelles)} vidées "
+                   f"(déclarées « inconnu » dans le contrat)", mesure=float(n))
+    return df
 
 
 def _forme_canonique(variantes: List[str], freq: pd.Series) -> str:
@@ -541,6 +562,7 @@ def appliquer(df: pd.DataFrame, contrat: Contrat) -> tuple[pd.DataFrame, Journal
     j = Journal()
     d = df.copy()
     d = vider_les_marqueurs(d, j, marqueurs_de(contrat))
+    d = vider_les_sentinelles(d, contrat, j)
     # Les hors-forme juste après : une adresse invalide laissée en place est
     # une modalité, et une modalité peut empoisonner un mode.
     d = vider_les_hors_forme(d, contrat, j)

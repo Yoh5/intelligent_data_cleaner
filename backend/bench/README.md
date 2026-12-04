@@ -368,3 +368,23 @@ et la vérification ne compte pas ces vides comme des valeurs détruites.
   (verdicts inchangés). Réfutée au premier faux signal.
 - **SEN3** — déclarées, elles deviennent des vides : plus de violation
   `sentinelle_numerique`, pas de `valeurs_detruites`.
+
+## Sentinelles numériques — résultats du 04/12/2026
+
+`bench/resultats-durs-v4.json`, `bench/resultats-simple-v4.json`.
+
+- **SEN1 juste** : nommées dans les 6 cas, avec exactement le nombre injecté
+  (25/25 par graine sur le synthétique, 17/17 sur le Titanic — `age` en texte).
+- **SEN2 RÉFUTÉE au premier passage**, puis corrigée. UCI Adult : `hours_per_week
+  = 99` (85 lignes) était signalé. Ce n'est pas un inconnu mais un **plafond de
+  saisie** (« 99 heures ou plus ») : 98, 97… existent juste en dessous. Règle
+  ajoutée : la valeur doit être **isolée** — plus de 3 écarts interquartiles entre
+  elle et la valeur réelle la plus proche. Après correction : 0 signal sur les 9
+  fichiers réels, série simple inchangée (100 %, « tenu » juste 12/12).
+- **SEN3 juste** : déclarées (`--sentinelles age=-999,9999`, ou `sentinelles` dans
+  le contrat JSON), elles deviennent des vides ; ni `sentinelle_numerique` ni
+  `valeurs_detruites` (`tests/test_sentinelles.py`).
+
+Limite : seules les valeurs « tout en 9 » sont cherchées. `-1`, `0` ou `-9998`
+comme code d'inconnu passent ; les deviner sur la seule forme ferait autant de faux
+signaux que de vrais.

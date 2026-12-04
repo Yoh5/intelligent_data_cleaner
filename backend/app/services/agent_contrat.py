@@ -146,7 +146,8 @@ def enonce(rapport: contract.Rapport, journal: reparer.Journal) -> Dict[str, Lis
 async def run(content: bytes, filename: str, usage: str = "modele",
               contrat: Optional[Dict[str, Any]] = None,
               max_octets: Optional[int] = None,
-              cle: Optional[List[str]] = None) -> Dict[str, Any]:
+              cle: Optional[List[str]] = None,
+              sentinelles: Optional[Dict[str, List[str]]] = None) -> Dict[str, Any]:
     """Une passe complète. `contrat` permet de passer un contrat édité par
     l'utilisateur ; sans lui, il est inféré de l'usage déclaré. `cle` déclare
     la clé à la place de celle qui a été inférée (ou de son absence)."""
@@ -168,6 +169,8 @@ async def run(content: bytes, filename: str, usage: str = "modele",
 
     if cle:
         _declarer_la_cle(ct, list(cle), origine, notes)
+    if sentinelles:
+        _declarer_les_sentinelles(ct, sentinelles, origine, notes)
 
     avant = contract.verify(origine, ct, origine=None)
     propre, journal = reparer.appliquer(origine, ct)
@@ -194,6 +197,27 @@ async def run(content: bytes, filename: str, usage: str = "modele",
         "script": _script(ct, journal, filename, zeek=journal_zeek),
         "message": _message(avant, apres, journal),
     }
+
+
+def _declarer_les_sentinelles(ct: contract.Contrat, sentinelles: Dict[str, List[str]],
+                              origine, notes: List[str]) -> None:
+    """Les valeurs qui veulent dire « inconnu », colonne par colonne, déclarées
+    par l'utilisateur. Une colonne absente ou une valeur qui n'est pas un nombre
+    est une erreur de déclaration : on lève (indécidable), pas un verdict."""
+    par_nom = ct.par_nom()
+    for col, valeurs in sentinelles.items():
+        if col not in origine.columns or col not in par_nom:
+            raise ValueError(
+                f"sentinelles déclarées : colonne absente du fichier — {col}. "
+                f"Colonnes disponibles : {', '.join(map(str, origine.columns))}")
+        for v in valeurs:
+            try:
+                float(v)
+            except ValueError:
+                raise ValueError(f"sentinelle déclarée pour « {col} » : {v!r} n'est pas un nombre")
+        par_nom[col].sentinelles = list(valeurs)
+        notes.append(f"« {col} » : {', '.join(valeurs)} déclaré(s) « inconnu » par vous — "
+                     f"ces cellules deviennent des vides.")
 
 
 def _declarer_la_cle(ct: contract.Contrat, cle: List[str], origine,

@@ -312,6 +312,14 @@ conn.log read as CSV flagged `RSTRH` (legit Zeek state), IPs and `history` codes
 when case is significant, when any value has mixed case, when no value has a lowercase
 letter, and never compare a modality containing a digit.
 
+**Numeric sentinels** (`contract.sentinelles_numeriques`, `tests/test_sentinelles.py`):
+`verify` names `sentinelle_numerique` (non-blocking) for an all-9 value (`-999`, `9999`)
+that is repeated, outside IQR×3 of the other values AND isolated from them by more than
+3 IQR. The isolation rule comes from UCI Adult: `hours_per_week = 99` is a top-code
+contiguous with 98, 97…, not an unknown. Nothing is voided unless declared —
+`ContratColonne.sentinelles`, CLI `--sentinelles age=-999,9999`, `run(..., sentinelles=)`;
+`_base_equivalente` voids declared ones too, or the verifier would call them destroyed.
+
 **I wrote both the tool and the bench.** 100 % means "none of the defects I thought
 of survives", not "it cleans everything". Extend the defect catalogue before quoting it.
 
