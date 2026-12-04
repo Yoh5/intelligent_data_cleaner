@@ -223,7 +223,39 @@ def nettoyer_le_texte(df: pd.DataFrame, contrat: Contrat,
         df[cc.nom] = coupe
 
         if cc.domaine:
-            continue  # un domaine déclaré fixe déjà la forme attendue
+            # Un domaine déclaré fixe la forme attendue : on y ramène les
+            # variantes de casse (`rabat` -> `Rabat`), sans consulter
+            # `casse_porteuse` — un seul `FÃ¨s`/`FÃ¨S` lui faisait geler la casse
+            # de toute la colonne (banc, série dure, 04/12/2026). Une graphie
+            # hors domaine, elle, reste telle quelle : la vérification la nomme.
+            if not cc.casse_significative:
+                groupes_d: Dict[str, List[str]] = {}
+                for d in cc.domaine:
+                    groupes_d.setdefault(str(d).casefold(), []).append(str(d))
+                cible = {k: g[0] for k, g in groupes_d.items() if len(g) == 1}
+                corr = {v: cible[str(v).casefold()] for v in coupe.dropna().unique()
+                        if str(v).casefold() in cible and str(v) != cible[str(v).casefold()]}
+                # Hors domaine (`Rbat` / `RBAT`) : on harmonise entre elles les
+                # graphies d'une même valeur, sans la corriger — sinon deux
+                # lignes identiques à la casse près resteraient en double.
+                dehors = [str(v) for v in coupe.dropna().unique()
+                          if str(v).casefold() not in groupes_d]
+                if dehors:
+                    freq = coupe.value_counts()
+                    grp: Dict[str, List[str]] = {}
+                    for v in dehors:
+                        grp.setdefault(v.casefold(), []).append(v)
+                    for g in grp.values():
+                        if len(g) > 1:
+                            c = _forme_canonique(g, freq)
+                            corr.update({v: c for v in g if v != c})
+                if corr:
+                    df[cc.nom] = coupe.replace(corr)
+                    j.fait("casse", cc.nom,
+                           f"{len(corr)} graphie(s) ramenée(s) à celle du domaine : " +
+                           ", ".join(f"{a!r} -> {b!r}" for a, b in list(corr.items())[:3]),
+                           mesure=float(len(corr)))
+            continue
         vus = coupe.dropna()
         groupes: Dict[str, List[str]] = {}
         for v in vus.unique():

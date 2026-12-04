@@ -297,7 +297,20 @@ holds that weakened contract. Fixed by `Contrat.quantites_typees` (set by usages
 `base`/`modele`) + blocking `quantite_en_texte` in `verify`, measured by
 `contract.nombres_habilles` — which fires only when EVERY value is a number (bare or
 dressed), so code columns like `StockCode` still retreat silently. Still open: one
-`FÃ¨s` makes `casse_porteuse` freeze case repair for the whole column.
+`FÃ¨s` makes `casse_porteuse` freeze case repair for the whole column — fixed
+when a domain is proposed (below).
+
+**Domain proposed only when it EXCLUDES something** (`contract_infer.variantes_suspectes`,
+`tests/test_domaine_suspect.py`). A domain copied from observed values checks nothing.
+In a `category` column of WORDS, a modality is suspect if another is ≥10x more frequent
+and is one edit away (≥4 letters, casefolded) or the same text mis-decoded (UTF-8 read as
+cp1252/Latin-1). Then the inference proposes the domain without the suspects; `verify`
+names them `hors_domaine`; nothing is corrected. A declared domain now drives case repair
+(`rabat` -> domain spelling) instead of `casse_porteuse`, and merges case variants of
+out-of-domain values among themselves. **Code columns are never suspected** — a real
+conn.log read as CSV flagged `RSTRH` (legit Zeek state), IPs and `history` codes: skip
+when case is significant, when any value has mixed case, when no value has a lowercase
+letter, and never compare a modality containing a digit.
 
 **I wrote both the tool and the bench.** 100 % means "none of the defects I thought
 of survives", not "it cleans everything". Extend the defect catalogue before quoting it.

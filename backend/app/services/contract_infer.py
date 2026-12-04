@@ -50,7 +50,7 @@ import pandas as pd
 
 import itertools
 
-from app.services.contract import (FORMES, MARQUEURS_VIDES, Contrat,
+from app.services.contract import (FORMES, MARQUEURS_VIDES, Contrat, casse_ordinaire, casse_porteuse,
                                    ContratColonne, _numerique, est_vide,
                                    part_convertible)
 
@@ -234,6 +234,118 @@ def negatifs_comptables(propre: pd.Series) -> Tuple[int, List[str]]:
     if not bool(masque.any()):
         return 0, []
     return int(masque.sum()), sorted(set(texte[masque].head(50)))[:3]
+
+
+#: Une modalité est suspecte si une autre est au moins autant de fois plus
+#: fréquente (comptées casse ignorée) ...
+RAPPORT_SUSPECTE = 10
+#: ... et, pour une faute, si les deux font au moins tant de lettres : entre
+#: `S` et `Q` (ports d'embarquement du Titanic) il n'y a qu'une lettre d'écart,
+#: et ce sont deux valeurs justes.
+LONGUEUR_MIN_SUSPECTE = 4
+#: Au-delà, la colonne n'est pas une liste de catégories qu'on peut énumérer.
+MODALITES_MAX_SUSPECTE = 200
+
+
+def _une_operation(a: str, b: str) -> bool:
+    """`a` et `b` diffèrent-ils d'exactement une lettre perdue, ajoutée,
+    changée, ou de deux lettres voisines inversées ?"""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    court, long_ = (a, b) if len(a) < len(b) else (b, a)
+    return any(long_[:i] + long_[i + 1:] == court for i in range(len(long_)))
+
+
+def _mal_decodee(v: str) -> Optional[str]:
+    """La valeur d'origine si `v` est de l'UTF-8 relu en Latin-1 ou cp1252
+    (`FÃ¨s` -> `Fès`), sinon None. Un texte sain ne se ré-encode presque jamais
+    en UTF-8 valide : la réussite du décodage est elle-même le signal."""
+    for enc in ("cp1252", "latin-1"):
+        try:
+            w = v.encode(enc).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if w != v:
+            return w
+    return None
+
+
+def _graphie_canonique(graphies: pd.Series) -> str:
+    """La graphie la plus fréquente d'un groupe de casse ; à égalité,
+    l'initiale majuscule (comme la réparation de casse)."""
+    freq = graphies.value_counts()
+    tete = freq[freq == freq.iloc[0]].index
+    return sorted(tete, key=lambda g: (g[:1].islower(), g))[0]
+
+
+def variantes_suspectes(propre: pd.Series) -> Dict[str, Tuple[str, str]]:
+    """Les modalités rares qui ressemblent à une modalité fréquente.
+
+    `{variante: (modalité qu'elle semble abîmer, "faute" | "encodage")}`.
+
+    C'est ce qui rend un domaine utile : copié des modalités observées, il est
+    satisfait par construction et ne contrôle rien ; s'il EXCLUT quelque chose,
+    il dit quoi. Le banc (04/12/2026) l'a montré : GE et Pandera désignaient
+    100 % des fautes et du mojibake parce que leur schéma contenait la liste des
+    villes ; la passe sous contrat, sans elle, n'en nommait aucune.
+
+    On signale, on ne corrige pas. `Rbat` à côté de 166 `Rabat` est très
+    probablement une faute ; une modalité rare peut aussi être juste, et seul
+    quelqu'un qui connaît les données peut trancher.
+    """
+    if (pd.api.types.is_numeric_dtype(propre) or pd.api.types.is_bool_dtype(propre)):
+        return {}
+    vus = propre.dropna().astype(str).str.strip()
+    vus = vus[vus != ""]
+    if vus.empty or vus.nunique() > MODALITES_MAX_SUSPECTE:
+        return {}
+    # Des CODES, pas des mots : une lettre d'écart n'y veut rien dire. Trouvé
+    # sur un vrai conn.log lu en CSV (04/12/2026) : `RSTRH` (état Zeek légitime)
+    # déclaré faute de `RSTR`, `10.47.8.151` faute de `10.47.8.155`, et les
+    # codes `history`. Une colonne est traitée en codes si la casse y porte un
+    # sens, ou si aucune modalité n'a de minuscule ; une modalité qui contient
+    # un chiffre n'est jamais comparée.
+    # La casse se juge sur les valeurs saines : un seul `FÃ¨s` / `FÃ¨S` suffisait
+    # à faire passer `ville` pour une colonne de codes.
+    sains = [u for u in vus.unique() if _mal_decodee(u) is None]
+    # Codes aussi : une valeur à casse mêlée (`ShADTdtR`, `iPhone`), qu'aucun mot
+    # écrit normalement ne porte. Dans le doute, on ne soupçonne rien.
+    codes = (casse_porteuse(sains) or not all(casse_ordinaire(u) for u in sains)
+             or not any(re.search(r"[a-zà-ÿ]", u) for u in sains))
+    cle = vus.str.casefold()
+    par_cle = cle.value_counts()
+    canon = {k: _graphie_canonique(vus[cle == k]) for k in par_cle.index}
+    mots = {k for k in par_cle.index if not any(ch.isdigit() for ch in k)}
+    out: Dict[str, Tuple[str, str]] = {}
+    for m in vus.unique():
+        k = m.casefold()
+        nk = int(par_cle[k])
+        dec = _mal_decodee(m)
+        if dec is not None:
+            kd = dec.casefold()
+            if kd != k and kd in par_cle.index and par_cle[kd] >= RAPPORT_SUSPECTE * nk:
+                out[m] = (canon[kd], "encodage")
+                continue
+        if codes or len(k) < LONGUEUR_MIN_SUSPECTE or k not in mots:
+            continue
+        for K, NK in par_cle.items():
+            if (K != k and K in mots and NK >= RAPPORT_SUSPECTE * nk
+                    and len(K) >= LONGUEUR_MIN_SUSPECTE and _une_operation(k, K)):
+                out[m] = (canon[K], "faute")
+                break
+    return out
+
+
+def domaine_sans_suspectes(propre: pd.Series, suspectes: Dict[str, Any]) -> List[str]:
+    """Une graphie par groupe de casse, moins les groupes suspects."""
+    vus = propre.dropna().astype(str).str.strip()
+    vus = vus[(vus != "") & ~vus.isin(list(suspectes))]
+    cle = vus.str.casefold()
+    return sorted(_graphie_canonique(vus[cle == k]) for k in cle.unique())
 
 
 def type_tenable(s: pd.Series, propose: str) -> Tuple[str, List[str]]:
@@ -705,6 +817,24 @@ def inferer(analysis: Dict[str, Any], df: pd.DataFrame,
                     f"« {nom} » : domaine proposé depuis les {cc.domaine.__len__()} "
                     f"modalités observées — il est satisfait par construction sur "
                     f"ce fichier, il ne contrôle que les chargements suivants.")
+
+        # Un domaine qui EXCLUT quelque chose : seulement s'il y a une variante
+        # suspecte (voir `variantes_suspectes`). Sinon rien — un domaine copié
+        # des modalités observées ne contrôlerait rien.
+        if (cc.domaine is None and type_ == "category" and prep is not None
+                and not cc.casse_significative):
+            suspectes = variantes_suspectes(prep.propre)
+            if suspectes:
+                cc.domaine = domaine_sans_suspectes(prep.propre, suspectes)
+                n_susp = int(prep.propre.astype(str).str.strip().isin(list(suspectes)).sum())
+                exemples = [f"{v!r} ({'mal décodé de' if t == 'encodage' else 'proche de'} {c!r})"
+                            for v, (c, t) in list(suspectes.items())[:3]]
+                notes.append(
+                    f"« {nom} » : {len(suspectes)} graphie(s) rare(s) ressemblent à une "
+                    f"modalité fréquente — {', '.join(exemples)} ; {n_susp} cellule(s). "
+                    f"Domaine proposé sans elles ({len(cc.domaine)} modalités) : elles "
+                    f"seront signalées hors domaine, rien n'est corrigé. Une modalité "
+                    f"rare peut être juste : si c'est le cas, ajoutez-la au domaine.")
 
         # Les valeurs extrêmes : toujours MESURÉES, déclarées seulement sur
         # demande.

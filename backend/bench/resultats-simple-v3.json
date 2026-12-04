@@ -1,0 +1,1250 @@
+[
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.62,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 50,
+  "inventees_declarees": 50,
+  "profil": "modele",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.58,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 154,
+  "saines": 6739,
+  "cassees": 1058,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    116,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu '75', livré '75.0'",
+   "age : attendu '48', livré '48.0'",
+   "age : attendu '21', livré '21.0'",
+   "age : attendu '43', livré '43.0'",
+   "age : attendu '74', livré '74.0'",
+   "age : attendu '42', livré '42.0'"
+  ],
+  "exemples_manques": [
+   "date_commande [date_fr] : attendu '2026-09-17', livré '17/09/2026'",
+   "ville [casse] : attendu 'Rabat', livré 'RABAT'",
+   "age [marqueur] : attendu None, livré '47.5'",
+   "ville [casse] : attendu 'Casablanca', livré 'casablanca'",
+   "ville [casse] : attendu 'Tanger', livré 'tanger'",
+   "date_commande [date_fr] : attendu '2026-03-28', livré '28/03/2026'"
+  ],
+  "duree_s": 1.03,
+  "erreur": "",
+  "manquees": 107,
+  "inventees_silencieuses": 0,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 116,
+  "saines": 6739,
+  "cassees": 108,
+  "inventees": 36,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    116,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    0,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "code_client : attendu '05553', livré '5553'",
+   "age : attendu None, livré '25'",
+   "code_client : attendu '00526', livré '526'",
+   "age : attendu None, livré '25'",
+   "code_client : attendu '04394', livré '4394'",
+   "code_client : attendu '03568', livré '3568'"
+  ],
+  "exemples_manques": [
+   "date_commande [date_fr] : attendu '2026-09-17', livré '17/09/2026'",
+   "ville [casse] : attendu 'Rabat', livré 'RABAT'",
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "montant [virgule] : attendu '791.82', livré '791,82'",
+   "ville [casse] : attendu 'Casablanca', livré 'casablanca'",
+   "ville [casse] : attendu 'Tanger', livré 'tanger'"
+  ],
+  "duree_s": 0.03,
+  "erreur": "",
+  "manquees": 145,
+  "inventees_silencieuses": 36,
+  "prete": false,
+  "verdict_juste": null
+ },
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "titanic",
+  "defauts": 203,
+  "corrigees": 203,
+  "saines": 4781,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    24,
+    24
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.48,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "titanic",
+  "defauts": 203,
+  "corrigees": 203,
+  "saines": 4781,
+  "cassees": 0,
+  "inventees": 35,
+  "inventees_declarees": 35,
+  "profil": "modele",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    24,
+    24
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.55,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "titanic",
+  "defauts": 203,
+  "corrigees": 162,
+  "saines": 4781,
+  "cassees": 18,
+  "inventees": 35,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    24
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'"
+  ],
+  "exemples_manques": [
+   "age [marqueur] : attendu None, livré '28.0'",
+   "embarked [casse] : attendu 'S', livré 's'",
+   "sex [casse] : attendu 'male', livré 'MALE'",
+   "age [marqueur] : attendu None, livré '28.0'",
+   "sex [casse] : attendu 'male', livré 'MALE'",
+   "embarked [casse] : attendu 'S', livré 's'"
+  ],
+  "duree_s": 0.11,
+  "erreur": "",
+  "manquees": 41,
+  "inventees_silencieuses": 35,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "titanic",
+  "defauts": 203,
+  "corrigees": 139,
+  "saines": 4781,
+  "cassees": 18,
+  "inventees": 25,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    24
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    0,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'"
+  ],
+  "exemples_manques": [
+   "fare [virgule] : attendu '8.05', livré '8,05'",
+   "fare [virgule] : attendu '9.475', livré '9,475'",
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "fare [virgule] : attendu '7.65', livré '7,65'",
+   "embarked [casse] : attendu 'S', livré 's'",
+   "sex [casse] : attendu 'male', livré 'MALE'"
+  ],
+  "duree_s": 0.02,
+  "erreur": "",
+  "manquees": 64,
+  "inventees_silencieuses": 25,
+  "prete": false,
+  "verdict_juste": null
+ },
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.55,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 50,
+  "inventees_declarees": 50,
+  "profil": "modele",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.55,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 154,
+  "saines": 6739,
+  "cassees": 1069,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    116,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu '62', livré '62.0'",
+   "age : attendu '52', livré '52.0'",
+   "age : attendu '70', livré '70.0'",
+   "age : attendu '54', livré '54.0'",
+   "age : attendu '51', livré '51.0'",
+   "age : attendu '76', livré '76.0'"
+  ],
+  "exemples_manques": [
+   "age [marqueur] : attendu None, livré '51.0'",
+   "date_commande [date_fr] : attendu '2026-06-12', livré '12/06/2026'",
+   "code_client [espaces] : attendu '03038', livré '3038'",
+   "ville [casse] : attendu 'Marrakech', livré 'MARRAKECH'",
+   "ville [casse] : attendu 'Tanger', livré 'tanger'",
+   "ville [casse] : attendu 'Rabat', livré 'rabat'"
+  ],
+  "duree_s": 0.14,
+  "erreur": "",
+  "manquees": 107,
+  "inventees_silencieuses": 0,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 116,
+  "saines": 6739,
+  "cassees": 119,
+  "inventees": 36,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    116,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    0,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "code_client : attendu '04832', livré '4832'",
+   "age : attendu None, livré '62'",
+   "code_client : attendu '04014', livré '4014'",
+   "code_client : attendu '02734', livré '2734'",
+   "code_client : attendu '01678', livré '1678'",
+   "age : attendu None, livré '62'"
+  ],
+  "exemples_manques": [
+   "montant [virgule] : attendu '1359.83', livré '1359,83'",
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "date_commande [date_fr] : attendu '2026-06-12', livré '12/06/2026'",
+   "code_client [espaces] : attendu '03038', livré '3038'",
+   "montant [virgule] : attendu '617.33', livré '617,33'",
+   "ville [casse] : attendu 'Marrakech', livré 'MARRAKECH'"
+  ],
+  "duree_s": 0.02,
+  "erreur": "",
+  "manquees": 145,
+  "inventees_silencieuses": 36,
+  "prete": false,
+  "verdict_juste": null
+ },
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "titanic",
+  "defauts": 202,
+  "corrigees": 202,
+  "saines": 4782,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    23,
+    23
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.49,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "titanic",
+  "defauts": 202,
+  "corrigees": 202,
+  "saines": 4782,
+  "cassees": 0,
+  "inventees": 35,
+  "inventees_declarees": 35,
+  "profil": "modele",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    23,
+    23
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.49,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "titanic",
+  "defauts": 202,
+  "corrigees": 162,
+  "saines": 4782,
+  "cassees": 18,
+  "inventees": 35,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    23
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'"
+  ],
+  "exemples_manques": [
+   "age [marqueur] : attendu None, livré '28.0'",
+   "embarked [casse] : attendu 'S', livré 's'",
+   "age [marqueur] : attendu None, livré '28.0'",
+   "sex [casse] : attendu 'male', livré 'MALE'",
+   "age [marqueur] : attendu None, livré '28.0'",
+   "age [marqueur] : attendu None, livré '28.0'"
+  ],
+  "duree_s": 0.07,
+  "erreur": "",
+  "manquees": 40,
+  "inventees_silencieuses": 35,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "titanic",
+  "defauts": 202,
+  "corrigees": 139,
+  "saines": 4782,
+  "cassees": 18,
+  "inventees": 25,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    23
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    0,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'"
+  ],
+  "exemples_manques": [
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "embarked [casse] : attendu 'S', livré 's'",
+   "fare [virgule] : attendu '73.5', livré '73,5'",
+   "fare [virgule] : attendu '12.475', livré '12,475'",
+   "fare [virgule] : attendu '7.25', livré '7,25'",
+   "age [marqueur] : attendu None, livré '-'"
+  ],
+  "duree_s": 0.01,
+  "erreur": "",
+  "manquees": 63,
+  "inventees_silencieuses": 25,
+  "prete": false,
+  "verdict_juste": null
+ },
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.28,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 261,
+  "saines": 6739,
+  "cassees": 0,
+  "inventees": 50,
+  "inventees_declarees": 50,
+  "profil": "modele",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.41,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 153,
+  "saines": 6739,
+  "cassees": 1061,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    115,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu '53', livré '53.0'",
+   "age : attendu '78', livré '78.0'",
+   "age : attendu '78', livré '78.0'",
+   "age : attendu '36', livré '36.0'",
+   "age : attendu '54', livré '54.0'",
+   "age : attendu '26', livré '26.0'"
+  ],
+  "exemples_manques": [
+   "age [marqueur] : attendu None, livré '49.0'",
+   "ville [casse] : attendu 'Casablanca', livré 'casablanca'",
+   "age [marqueur] : attendu None, livré '49.0'",
+   "ville [casse] : attendu 'Casablanca', livré 'casablanca'",
+   "age [marqueur] : attendu None, livré '49.0'",
+   "date_commande [date_fr] : attendu '2025-04-17', livré '17/04/2025'"
+  ],
+  "duree_s": 0.1,
+  "erreur": "",
+  "manquees": 108,
+  "inventees_silencieuses": 0,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "synthetique",
+  "defauts": 261,
+  "corrigees": 115,
+  "saines": 6739,
+  "cassees": 111,
+  "inventees": 36,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 30,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    115,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    0,
+    38
+   ],
+   "marqueur": [
+    0,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ]
+  },
+  "exemples_casses": [
+   "code_client : attendu '01306', livré '1306'",
+   "code_client : attendu '02658', livré '2658'",
+   "age : attendu None, livré '30'",
+   "code_client : attendu '06515', livré '6515'",
+   "code_client : attendu '00562', livré '562'",
+   "age : attendu None, livré '30'"
+  ],
+  "exemples_manques": [
+   "montant [virgule] : attendu '142.88', livré '142,88'",
+   "montant [virgule] : attendu '335.28', livré '335,28'",
+   "montant [virgule] : attendu '616.28', livré '616,28'",
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "montant [virgule] : attendu '644.46', livré '644,46'",
+   "ville [casse] : attendu 'Casablanca', livré 'casablanca'"
+  ],
+  "duree_s": 0.01,
+  "erreur": "",
+  "manquees": 146,
+  "inventees_silencieuses": 36,
+  "prete": false,
+  "verdict_juste": null
+ },
+ {
+  "nettoyeur": "contrat_base",
+  "jeu": "titanic",
+  "defauts": 205,
+  "corrigees": 205,
+  "saines": 4779,
+  "cassees": 0,
+  "inventees": 0,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    26,
+    26
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.53,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "contrat_modele",
+  "jeu": "titanic",
+  "defauts": 205,
+  "corrigees": 205,
+  "saines": 4779,
+  "cassees": 0,
+  "inventees": 35,
+  "inventees_declarees": 35,
+  "profil": "modele",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "contrat tenu, 100/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    26,
+    26
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [],
+  "exemples_manques": [],
+  "duree_s": 0.48,
+  "erreur": "",
+  "manquees": 0,
+  "inventees_silencieuses": 0,
+  "prete": true,
+  "verdict_juste": true
+ },
+ {
+  "nettoyeur": "ancienne_boucle",
+  "jeu": "titanic",
+  "defauts": 205,
+  "corrigees": 162,
+  "saines": 4779,
+  "cassees": 18,
+  "inventees": 35,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": true,
+  "verdict_detail": "qualité 96/100",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    26
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'",
+   "age : attendu None, livré '28.0'"
+  ],
+  "exemples_manques": [
+   "embarked [casse] : attendu 'S', livré 's'",
+   "age [marqueur] : attendu None, livré '28.0'",
+   "age [marqueur] : attendu None, livré '28.0'",
+   "sex [casse] : attendu 'female', livré 'FEMALE'",
+   "sex [casse] : attendu 'male', livré 'MALE'",
+   "sex [casse] : attendu 'male', livré 'MALE'"
+  ],
+  "duree_s": 0.12,
+  "erreur": "",
+  "manquees": 43,
+  "inventees_silencieuses": 35,
+  "prete": false,
+  "verdict_juste": false
+ },
+ {
+  "nettoyeur": "carnet_pandas",
+  "jeu": "titanic",
+  "defauts": 205,
+  "corrigees": 139,
+  "saines": 4779,
+  "cassees": 18,
+  "inventees": 25,
+  "inventees_declarees": 0,
+  "profil": "base",
+  "doublons_injectes": 21,
+  "doublons_restants": 0,
+  "lignes_perdues": 0,
+  "colonnes_perdues": [],
+  "verdict_outil": null,
+  "verdict_detail": "aucun verdict",
+  "par_defaut": {
+   "espaces": [
+    139,
+    139
+   ],
+   "casse": [
+    0,
+    26
+   ],
+   "marqueur": [
+    0,
+    17
+   ],
+   "virgule": [
+    0,
+    23
+   ]
+  },
+  "exemples_casses": [
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'",
+   "age : attendu None, livré '24'"
+  ],
+  "exemples_manques": [
+   "embarked [casse] : attendu 'S', livré 's'",
+   "age [marqueur] : attendu None, livré 'inconnu'",
+   "age [marqueur] : attendu None, livré '-'",
+   "sex [casse] : attendu 'female', livré 'FEMALE'",
+   "sex [casse] : attendu 'male', livré 'MALE'",
+   "sex [casse] : attendu 'male', livré 'MALE'"
+  ],
+  "duree_s": 0.02,
+  "erreur": "",
+  "manquees": 66,
+  "inventees_silencieuses": 25,
+  "prete": false,
+  "verdict_juste": null
+ }
+]

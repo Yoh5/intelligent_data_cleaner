@@ -322,3 +322,30 @@ modalité rare peut être juste. Un domaine déclaré sert aussi à harmoniser l
 - **DOM3** — série simple inchangée : 100 %, 0 cassée, « tenu » juste.
 - **DOM4** — corpus public (5 fichiers) et corpus de pathologies : aucune valeur
   légitime déclarée suspecte. Réfutée au premier faux suspect.
+
+## Domaine proposé sur variante suspecte — résultats du 04/12/2026
+
+`bench/resultats-durs-v3.json`, `bench/resultats-simple-v3.json` (graines 7, 8, 9).
+
+- **DOM1 juste** : dans les 6 cas de la série dure, le verdict nomme exactement les
+  cellules abîmées des colonnes de catégories (`hors_domaine`, 40/40 sur `ville`,
+  10/10 sur `sex`), avec des exemples (`Caasblanca`, `femlae`, `FÃ¨s`). Toujours
+  **non corrigées** : c'est voulu. Verdict juste 12/12.
+- **DOM2 juste** : 0 cellule saine cassée et 0 quasi-doublon restant dans les 12
+  cas (graine 9 : 5 cassées et 15 doublons avant). Il a fallu deux retouches en
+  route : réunir entre elles les graphies d'une même valeur hors domaine (`Rbat` /
+  `RBAT` restaient en double), et juger la casse sur les seules valeurs saines.
+- **DOM3 juste** : série simple inchangée, 100 %, 0 cassée, « tenu 100/100 » juste.
+- **DOM4 RÉFUTÉE au premier passage**, puis corrigée et re-vérifiée. Sur
+  `zeek-conn-20k.csv` lu comme un CSV ordinaire, la règle déclarait suspects
+  `RSTRH` (un état Zeek légitime, à une lettre de `RSTR`), 25 adresses IP et 25
+  codes `history`. Une lettre d'écart n'a de sens qu'entre des **mots**. Une colonne
+  est désormais traitée en codes — et rien n'y est soupçonné — si la casse y porte
+  un sens, si une valeur a une casse mêlée (`ShADTdtR`), ou si aucune n'a de
+  minuscule ; une modalité qui contient un chiffre n'est jamais comparée. Après
+  correction : 0 suspecte sur les 9 fichiers réels (5 publics, 4 de sécurité),
+  verdicts inchangés. Ces cas sont figés dans `tests/test_domaine_suspect.py`.
+
+Limite : `Tanger` présente 3 fois, sans voisine, n'est jamais soupçonnée — une
+faute sur une modalité rare passe ; et `McDonald` ferait traiter la colonne en
+codes (casse mêlée), ce qui coupe la détection sans rien casser.
