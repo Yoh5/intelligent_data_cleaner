@@ -349,3 +349,22 @@ modalité rare peut être juste. Un domaine déclaré sert aussi à harmoniser l
 Limite : `Tanger` présente 3 fois, sans voisine, n'est jamais soupçonnée — une
 faute sur une modalité rare passe ; et `McDonald` ferait traiter la colonne en
 codes (casse mêlée), ce qui coupe la détection sans rien casser.
+
+## Sentinelles numériques — prévisions figées le 04/12/2026, AVANT mesure
+
+Règle, mesurée par la vérification seule (`contract.sentinelles_numeriques`, sans
+consulter l'inférence) : dans une colonne, une valeur **faite de 9** (`99`, `-999`,
+`9999`, éventuellement `.0`), **répétée** au moins deux fois et **hors de
+l'intervalle interquartile ×3 des autres valeurs** est la marque d'un inconnu.
+Violation `sentinelle_numerique`, non bloquante mais qui fait dire « non tenu ».
+Rien n'est vidé d'office (`999` est parfois un vrai montant) : déclarées dans le
+contrat (`ContratColonne.sentinelles`), elles deviennent des vides à la réparation,
+et la vérification ne compte pas ces vides comme des valeurs détruites.
+
+- **SEN1** — série dure : sentinelles nommées dans les 6 cas, avec exactement le
+  nombre injecté (25 par graine sur le synthétique, 17 sur le Titanic, où `age`
+  est restée en texte à cause des unités).
+- **SEN2** — 0 sentinelle signalée sur les 9 fichiers réels et sur la série simple
+  (verdicts inchangés). Réfutée au premier faux signal.
+- **SEN3** — déclarées, elles deviennent des vides : plus de violation
+  `sentinelle_numerique`, pas de `valeurs_detruites`.
