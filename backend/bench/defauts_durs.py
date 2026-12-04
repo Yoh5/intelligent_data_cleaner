@@ -36,7 +36,10 @@ SENTINELLES = ("-999", "9999")
 
 def _faute(val: str, rng: np.random.Generator) -> str:
     i = int(rng.integers(1, len(val) - 2))          # jamais la première lettre
-    if rng.random() < .5:
+    # Inverser deux lettres identiques (« rr » de Marrakech) ne change rien :
+    # le banc comptait alors un défaut sur une cellule intacte (corrigé le 04/12/2026,
+    # trouvé par la comparaison avec GE et Pandera). On perd une lettre à la place.
+    if rng.random() < .5 or val[i] == val[i + 1]:
         return val[:i] + val[i + 1:]                # une lettre perdue
     return val[:i] + val[i + 1] + val[i] + val[i + 2:]   # deux lettres inversées
 

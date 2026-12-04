@@ -3,7 +3,7 @@
   "nettoyeur": "contrat_base",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 0,
   "inventees": 25,
@@ -17,7 +17,7 @@
   "verdict_detail": "contrat non tenu, 55/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -46,9 +46,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Raabt'",
    "ville [faute] : attendu 'Casablanca', livré 'Casalbanca'"
   ],
-  "duree_s": 0.53,
+  "duree_s": 0.7,
   "erreur": "",
-  "manquees": 110,
+  "manquees": 111,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -57,7 +57,7 @@
   "nettoyeur": "contrat_modele",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 0,
   "inventees": 50,
@@ -71,7 +71,7 @@
   "verdict_detail": "contrat non tenu, 55/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -100,9 +100,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Raabt'",
    "ville [faute] : attendu 'Casablanca', livré 'Casalbanca'"
   ],
-  "duree_s": 0.53,
+  "duree_s": 0.52,
   "erreur": "",
-  "manquees": 110,
+  "manquees": 111,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -111,7 +111,7 @@
   "nettoyeur": "ancienne_boucle",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 21,
+  "corrigees": 20,
   "saines": 6889,
   "cassees": 2099,
   "inventees": 0,
@@ -125,7 +125,7 @@
   "verdict_detail": "qualité 85/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -161,9 +161,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Raabt'",
    "ville [faute] : attendu 'Casablanca', livré 'Casalbanca'"
   ],
-  "duree_s": 1.16,
+  "duree_s": 1.17,
   "erreur": "",
-  "manquees": 90,
+  "manquees": 91,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": true
@@ -172,7 +172,7 @@
   "nettoyeur": "carnet_pandas",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 1069,
   "inventees": 0,
@@ -186,7 +186,7 @@
   "verdict_detail": "aucun verdict",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -222,9 +222,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Raabt'",
    "ville [faute] : attendu 'Casablanca', livré 'Casalbanca'"
   ],
-  "duree_s": 0.01,
+  "duree_s": 0.02,
   "erreur": "",
-  "manquees": 110,
+  "manquees": 111,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": null
@@ -268,7 +268,7 @@
    "age [unite] : attendu '46.0', livré '46 €'",
    "fare [unite] : attendu '7.25', livré 'MAD 7.25'"
   ],
-  "duree_s": 0.54,
+  "duree_s": 0.5,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -314,7 +314,7 @@
    "age [unite] : attendu '46.0', livré '46 €'",
    "fare [unite] : attendu '7.25', livré 'MAD 7.25'"
   ],
-  "duree_s": 0.52,
+  "duree_s": 0.56,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -367,7 +367,7 @@
    "fare [unite] : attendu '7.25', livré '15.525'",
    "age [unite] : attendu '17.0', livré '28.0'"
   ],
-  "duree_s": 0.17,
+  "duree_s": 0.2,
   "erreur": "",
   "manquees": 55,
   "inventees_silencieuses": 35,
@@ -431,7 +431,7 @@
   "nettoyeur": "contrat_base",
   "jeu": "synthetique",
   "defauts": 110,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6890,
   "cassees": 0,
   "inventees": 25,
@@ -445,7 +445,7 @@
   "verdict_detail": "contrat non tenu, 55/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -474,9 +474,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Rbat'",
    "ville [faute] : attendu 'Casablanca', livré 'Caasblanca'"
   ],
-  "duree_s": 0.6,
+  "duree_s": 0.55,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 110,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -485,7 +485,7 @@
   "nettoyeur": "contrat_modele",
   "jeu": "synthetique",
   "defauts": 110,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6890,
   "cassees": 0,
   "inventees": 50,
@@ -499,7 +499,7 @@
   "verdict_detail": "contrat non tenu, 55/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -528,9 +528,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Rbat'",
    "ville [faute] : attendu 'Casablanca', livré 'Caasblanca'"
   ],
-  "duree_s": 0.5,
+  "duree_s": 0.53,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 110,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -539,7 +539,7 @@
   "nettoyeur": "ancienne_boucle",
   "jeu": "synthetique",
   "defauts": 110,
-  "corrigees": 20,
+  "corrigees": 19,
   "saines": 6890,
   "cassees": 2106,
   "inventees": 0,
@@ -553,7 +553,7 @@
   "verdict_detail": "qualité 85/100",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -589,9 +589,9 @@
    "ville [faute] : attendu 'Casablanca', livré 'Caasblanca'",
    "ville [faute] : attendu 'Casablanca', livré 'Casalanca'"
   ],
-  "duree_s": 0.23,
+  "duree_s": 0.12,
   "erreur": "",
-  "manquees": 90,
+  "manquees": 91,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": true
@@ -600,7 +600,7 @@
   "nettoyeur": "carnet_pandas",
   "jeu": "synthetique",
   "defauts": 110,
-  "corrigees": 1,
+  "corrigees": 0,
   "saines": 6890,
   "cassees": 1078,
   "inventees": 0,
@@ -614,7 +614,7 @@
   "verdict_detail": "aucun verdict",
   "par_defaut": {
    "faute": [
-    1,
+    0,
     37
    ],
    "mojibake": [
@@ -650,9 +650,9 @@
    "ville [faute] : attendu 'Rabat', livré 'Rbat'",
    "ville [faute] : attendu 'Casablanca', livré 'Caasblanca'"
   ],
-  "duree_s": 0.02,
+  "duree_s": 0.01,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 110,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": null
@@ -696,7 +696,7 @@
    "age [unite] : attendu '17.0', livré '17 €'",
    "sex [faute] : attendu 'female', livré 'feale'"
   ],
-  "duree_s": 0.51,
+  "duree_s": 0.25,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -742,7 +742,7 @@
    "age [unite] : attendu '17.0', livré '17 €'",
    "sex [faute] : attendu 'female', livré 'feale'"
   ],
-  "duree_s": 0.37,
+  "duree_s": 0.44,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -795,7 +795,7 @@
    "age [sentinelle] : attendu None, livré '89.0'",
    "fare [unite] : attendu '26.0', livré '15.7417'"
   ],
-  "duree_s": 0.09,
+  "duree_s": 0.16,
   "erreur": "",
   "manquees": 52,
   "inventees_silencieuses": 35,
@@ -848,7 +848,7 @@
    "age [unite] : attendu '17.0', livré '17 €'",
    "sex [faute] : attendu 'female', livré 'feale'"
   ],
-  "duree_s": 0.01,
+  "duree_s": 0.02,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 35,
@@ -859,7 +859,7 @@
   "nettoyeur": "contrat_base",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 2,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 5,
   "inventees": 25,
@@ -873,7 +873,7 @@
   "verdict_detail": "contrat non tenu, 40/100",
   "par_defaut": {
    "faute": [
-    2,
+    0,
     37
    ],
    "mojibake": [
@@ -908,9 +908,9 @@
    "montant [unite] : attendu '118.57', livré '118.57 €'",
    "age [sentinelle] : attendu None, livré '9999'"
   ],
-  "duree_s": 0.29,
+  "duree_s": 0.54,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 111,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -919,7 +919,7 @@
   "nettoyeur": "contrat_modele",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 2,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 5,
   "inventees": 50,
@@ -933,7 +933,7 @@
   "verdict_detail": "contrat non tenu, 55/100",
   "par_defaut": {
    "faute": [
-    2,
+    0,
     37
    ],
    "mojibake": [
@@ -968,9 +968,9 @@
    "montant [unite] : attendu '118.57', livré '118.57 €'",
    "age [sentinelle] : attendu None, livré '9999'"
   ],
-  "duree_s": 0.39,
+  "duree_s": 0.44,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 111,
   "inventees_silencieuses": 25,
   "prete": false,
   "verdict_juste": true
@@ -979,7 +979,7 @@
   "nettoyeur": "ancienne_boucle",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 26,
+  "corrigees": 24,
   "saines": 6889,
   "cassees": 2093,
   "inventees": 0,
@@ -993,7 +993,7 @@
   "verdict_detail": "qualité 85/100",
   "par_defaut": {
    "faute": [
-    2,
+    0,
     37
    ],
    "mojibake": [
@@ -1029,9 +1029,9 @@
    "montant [unite] : attendu '529.95', livré '425.75'",
    "ville [mojibake] : attendu 'Fès', livré 'FÃ¨s'"
   ],
-  "duree_s": 0.19,
+  "duree_s": 0.22,
   "erreur": "",
-  "manquees": 85,
+  "manquees": 87,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": true
@@ -1040,7 +1040,7 @@
   "nettoyeur": "carnet_pandas",
   "jeu": "synthetique",
   "defauts": 111,
-  "corrigees": 2,
+  "corrigees": 0,
   "saines": 6889,
   "cassees": 1071,
   "inventees": 0,
@@ -1054,7 +1054,7 @@
   "verdict_detail": "aucun verdict",
   "par_defaut": {
    "faute": [
-    2,
+    0,
     37
    ],
    "mojibake": [
@@ -1090,9 +1090,9 @@
    "montant [unite] : attendu '118.57', livré '118.57 €'",
    "age [sentinelle] : attendu None, livré '9999.0'"
   ],
-  "duree_s": 0.01,
+  "duree_s": 0.02,
   "erreur": "",
-  "manquees": 109,
+  "manquees": 111,
   "inventees_silencieuses": 0,
   "prete": false,
   "verdict_juste": null
@@ -1136,7 +1136,7 @@
    "age [unite] : attendu '2.0', livré 'MAD 2'",
    "age [sentinelle] : attendu None, livré '9999'"
   ],
-  "duree_s": 0.45,
+  "duree_s": 0.53,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -1182,7 +1182,7 @@
    "age [unite] : attendu '2.0', livré 'MAD 2'",
    "age [sentinelle] : attendu None, livré '9999'"
   ],
-  "duree_s": 0.41,
+  "duree_s": 0.64,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 17,
@@ -1235,7 +1235,7 @@
    "age [unite] : attendu '2.0', livré '28.0'",
    "age [sentinelle] : attendu None, livré '89.0'"
   ],
-  "duree_s": 0.18,
+  "duree_s": 0.14,
   "erreur": "",
   "manquees": 55,
   "inventees_silencieuses": 35,
@@ -1288,7 +1288,7 @@
    "age [unite] : attendu '2.0', livré 'MAD 2'",
    "age [sentinelle] : attendu None, livré '9999'"
   ],
-  "duree_s": 0.02,
+  "duree_s": 0.03,
   "erreur": "",
   "manquees": 82,
   "inventees_silencieuses": 35,

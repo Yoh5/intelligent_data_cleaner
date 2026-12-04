@@ -235,3 +235,68 @@ Prévisions :
   détectent ce qu'IDC manque (fautes, mojibake, sentinelles) — la connaissance est
   dans le schéma, pas dans l'outil ; sans elle, ils ne font pas mieux. Et aucun des
   deux ne livre un fichier réparé.
+
+## Comparaison avec Great Expectations et Pandera — résultats du 04/12/2026
+
+`bench/resultats-validateurs.json`, graines 7, 8, 9 cumulées. Part des cellules
+abîmées **désignées** (ligne + colonne) ; doublons : part des lignes doublées dont
+l'identifiant est désigné. Faux positifs : cellules saines désignées.
+
+**Série simple**
+
+| famille | GE expert | Pandera expert | Pandera inféré d'un lot propre |
+|---|---|---|---|
+| espaces | 693/777 (89 %) | 408/777 (53 %) | 0 % |
+| casse | 100 % | 100 % | 0 % |
+| virgule décimale | 100 % | 100 % | 100 % |
+| marqueur de vide | 100 % | 100 % | 57 % |
+| date jj/mm/aaaa | 100 % | 100 % | 0 % |
+| doublon | 100 % | 100 % | 0 % |
+| faux positifs | 0 | 0 | 0 |
+
+**Série dure**
+
+| famille | GE expert | Pandera expert | Pandera inféré | passe sous contrat (IDC) |
+|---|---|---|---|---|
+| faute de frappe | 100 % | 100 % | 0 % | non nommée |
+| mojibake (catégorie) | 100 % | 100 % | 0 % | non nommé |
+| milliers | 100 % | 100 % | 100 % | bloquant (`quantite_en_texte`) |
+| unité collée | 100 % | 100 % | 100 % | bloquant (`quantite_en_texte`) |
+| sentinelle, synthétique | **0 %** | 100 % | 100 % | signalée hors plage, non bloquante |
+| sentinelle, Titanic | **0 %** | **0 %** | **0 %** | rien (colonne reculée en texte) |
+| quasi-doublon | 100 % | 100 % | 0 % | retiré 5 fois sur 6 |
+| faux positifs | 0 | 0 | 1 | — |
+
+**Prévisions : V1 et V2 justes, V0 et V3 en partie fausses.**
+
+- **V0 en partie réfuté pour GE.** Le schéma expert ne désigne aucune cellule sur la
+  vérité, mais `ExpectColumnValuesToBeBetween` **lève une erreur** sur toute colonne
+  numérique lue en texte, même parfaite : `age`, `montant`, `fare`, `pclass`. Sur ce
+  flux, le verdict global de GE est donc « échec » sur un fichier propre, et c'est
+  pour la même raison qu'il localise 0 sentinelle. Pandera convertit d'abord
+  (`coerce`) et passe la vérité sans rien désigner.
+- **V1 juste.** Pandera manque les espaces autour des nombres (sa conversion les
+  tolère) ; GE comme Pandera manquent ceux de `name`, texte libre que rien ne décrit.
+- **V2 juste, y compris le cas Titanic** : une seule valeur `MAD 14` fait échouer la
+  conversion de `age` chez Pandera, et le contrôle d'intervalle tombe pour toute la
+  colonne (`TypeError`) — les 51 sentinelles passent. Un défaut en masque un autre.
+- **V3 en partie réfuté** : un seul faux positif en 3 graines (prévu : plusieurs).
+  Le reste est juste : sans domaine, fautes, mojibake, casse et dates passent ; les
+  marqueurs `N/A`, `NA`, `null` sont avalés comme vides par la lecture par défaut de
+  pandas, avant tout contrôle (57 % seulement désignés).
+
+**Ce que ça dit d'IDC.** Avec un schéma écrit par quelqu'un qui connaît les données,
+GE et Pandera désignent les fautes et le mojibake qu'IDC ne nomme pas : la
+connaissance est dans le schéma, pas dans l'outil. Sans elle (schéma inféré), Pandera
+détecte la même chose qu'IDC — types et intervalles — et rate le reste. Aucun des
+deux ne répare : ils disent *où*, IDC dit *où* puis livre le fichier réparé ou refuse
+en le disant. La piste qui en découle pour IDC : accepter un **domaine déclaré** pour
+une catégorie (`ContratColonne.domaine` existe déjà ; c'est l'inférence qui ne le
+propose pas d'office, pour une bonne raison — voir `contract_infer`).
+
+**Correction du banc trouvée en route.** 4 « fautes » sur 111 étaient l'inversion
+des deux `r` de « Marrakech » : la cellule restait identique à la vérité. Elles
+expliquaient les « 1-2 fautes corrigées » attribuées à la passe sous contrat plus
+haut ; elle en corrige en fait **0**, comme prévu. `_faute` perd une lettre quand
+les deux lettres sont identiques ; `resultats-durs-v2.json` est re-mesuré avec ce
+générateur (verdict toujours juste 12/12).

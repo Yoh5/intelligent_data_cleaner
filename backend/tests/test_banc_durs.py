@@ -20,3 +20,14 @@ def test_un_seul_mojibake_rend_la_casse_de_toute_la_colonne_porteuse():
     la colonne ville n'est pas harmonisée dès qu'un `FÃ¨s` y côtoie un `FÃ¨S`."""
     assert casse_porteuse(["Rabat", "RABAT", "Fès"]) is False
     assert casse_porteuse(["Rabat", "RABAT", "FÃ¨s", "FÃ¨S"]) is True
+
+
+def test_une_faute_change_toujours_la_valeur():
+    for g in (7, 8, 9):
+        v = donnees.synthetique(graine=g)
+        e = abimer_durs(v, graine=g + 100)
+        verite = v.table.set_index("id")["ville"]
+        brut = e.brut.set_index("id")["ville"]
+        for i, c, d in e.defauts:
+            if d == "faute":
+                assert verite[i] not in set(brut.loc[[i]]), i

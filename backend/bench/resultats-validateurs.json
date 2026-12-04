@@ -1,0 +1,1337 @@
+[
+ {
+  "V0": true,
+  "jeu": "synthetique",
+  "outil": "pandera",
+  "cellules": 0,
+  "colonnes": [],
+  "exemples": []
+ },
+ {
+  "V0": true,
+  "jeu": "synthetique",
+  "outil": "gx",
+  "cellules": 0,
+  "colonnes": [
+   "age",
+   "montant"
+  ],
+  "exemples": []
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    80,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.25
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.45
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    14,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ],
+   "doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.16
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    0,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.47
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    37
+   ],
+   "mojibake": [
+    0,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.11
+ },
+ {
+  "V0": true,
+  "jeu": "titanic",
+  "outil": "pandera",
+  "cellules": 0,
+  "colonnes": [],
+  "exemples": []
+ },
+ {
+  "V0": true,
+  "jeu": "titanic",
+  "outil": "gx",
+  "cellules": 0,
+  "colonnes": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "exemples": []
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    56,
+    139
+   ],
+   "casse": [
+    24,
+    24
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.22
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    111,
+    139
+   ],
+   "casse": [
+    24,
+    24
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.48
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    139
+   ],
+   "casse": [
+    0,
+    24
+   ],
+   "marqueur": [
+    10,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 7,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.11
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.14
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.43
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 7,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    80,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.24
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    14,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ],
+   "doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.06
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    5,
+    5
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.09
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    5,
+    5
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    0,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.34
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    37
+   ],
+   "mojibake": [
+    0,
+    3
+   ],
+   "milliers": [
+    5,
+    5
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.08
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    56,
+    139
+   ],
+   "casse": [
+    23,
+    23
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.16
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    111,
+    139
+   ],
+   "casse": [
+    23,
+    23
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.43
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    139
+   ],
+   "casse": [
+    0,
+    23
+   ],
+   "marqueur": [
+    10,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 8,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.16
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.36
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 8,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    80,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.19
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    120,
+    120
+   ],
+   "casse": [
+    38,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    25,
+    25
+   ],
+   "date_fr": [
+    40,
+    40
+   ],
+   "doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.42
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    120
+   ],
+   "casse": [
+    0,
+    38
+   ],
+   "virgule": [
+    38,
+    38
+   ],
+   "marqueur": [
+    14,
+    25
+   ],
+   "date_fr": [
+    0,
+    40
+   ],
+   "doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.14
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.17
+ },
+ {
+  "par_famille": {
+   "faute": [
+    37,
+    37
+   ],
+   "mojibake": [
+    3,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    0,
+    25
+   ],
+   "quasi_doublon": [
+    30,
+    30
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.49
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    37
+   ],
+   "mojibake": [
+    0,
+    3
+   ],
+   "milliers": [
+    6,
+    6
+   ],
+   "unite": [
+    40,
+    40
+   ],
+   "sentinelle": [
+    25,
+    25
+   ],
+   "quasi_doublon": [
+    0,
+    30
+   ]
+  },
+  "faux_positifs": 1,
+  "colonnes_sans_cellule": [
+   "montant"
+  ],
+  "jeu": "synthetique",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.12
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    56,
+    139
+   ],
+   "casse": [
+    26,
+    26
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.2
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    111,
+    139
+   ],
+   "casse": [
+    26,
+    26
+   ],
+   "marqueur": [
+    17,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.46
+ },
+ {
+  "par_famille": {
+   "espaces": [
+    0,
+    139
+   ],
+   "casse": [
+    0,
+    26
+   ],
+   "marqueur": [
+    10,
+    17
+   ],
+   "virgule": [
+    23,
+    23
+   ],
+   "doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "simple",
+  "graine": 9,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.13
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "pandera",
+  "secondes": 0.19
+ },
+ {
+  "par_famille": {
+   "faute": [
+    10,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    21,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare",
+   "pclass"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "expert",
+  "outil": "gx",
+  "secondes": 0.45
+ },
+ {
+  "par_famille": {
+   "faute": [
+    0,
+    10
+   ],
+   "sentinelle": [
+    0,
+    17
+   ],
+   "unite": [
+    55,
+    55
+   ],
+   "quasi_doublon": [
+    0,
+    21
+   ]
+  },
+  "faux_positifs": 0,
+  "colonnes_sans_cellule": [
+   "age",
+   "fare"
+  ],
+  "jeu": "titanic",
+  "serie": "durs",
+  "graine": 9,
+  "regime": "infere",
+  "outil": "pandera",
+  "secondes": 0.13
+ }
+]
